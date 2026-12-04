@@ -1,7 +1,6 @@
 
 
-activa el xammp
-mover la carpeta del proytecto a 
-y entra a proyecto
+activa el apache de xammp
+mover la carpeta de Wiki-Mate-main a htdocs del xammp
 
-http://localhost/proyecto/
+entra a esto  -----> http://localhost/Wiki-Mate-main/
