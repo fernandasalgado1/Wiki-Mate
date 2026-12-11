@@ -1,12 +1,237 @@
-fernanda
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hola Mundo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectores – Wiki Mate</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
-    <h1>                                                  ¡Hola Mundo!</h1>
+<body class="vectores">
+
+  <div class="barra"><a href="../index.html">← Wiki Mate</a></div>
+
+  <main>
+    <h1>Vectores</h1>
+    <p class="bajada">De Wiki Mate, la enciclopedia de matemáticas.</p>
+
+    <p>Un <strong>vector</strong> es un objeto matemático que tiene <strong>módulo</strong>, <strong>dirección</strong> y <strong>sentido</strong>. Se representa mediante una flecha y se usa para describir magnitudes como la fuerza, la velocidad o el desplazamiento, además de servir como herramienta fundamental en geometría analítica y álgebra lineal.</p>
+
+    <div class="toc">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#definicion">Definición y notación</a></li>
+        <li><a href="#componentes">Componentes y módulo</a></li>
+        <li><a href="#operaciones">Operaciones</a></li>
+        <li><a href="#producto-escalar">Producto escalar</a></li>
+        <li><a href="#producto-vectorial">Producto vectorial</a></li>
+        <li><a href="#propiedades">Propiedades importantes</a></li>
+        <li><a href="#resueltos">Ejercicios resueltos</a></li>
+        <li><a href="#propuestos">Ejercicios propuestos</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <h2 id="definicion">1. Definición y notación</h2>
+    <p>Un vector en el plano se representa con una letra con flecha, como <em>v</em>⃗, o en negrita, <strong>v</strong>. Geométricamente es un segmento orientado con un punto de origen y un punto final.</p>
+
+    <div class="definicion">
+      <p>Todo vector queda determinado por tres elementos:</p>
+      <ul>
+        <li><strong>Módulo:</strong> su longitud, denotado |<em>v</em>⃗|.</li>
+        <li><strong>Dirección:</strong> la recta sobre la que se apoya.</li>
+        <li><strong>Sentido:</strong> hacia dónde apunta sobre esa recta.</li>
+      </ul>
+    </div>
+
+    <p>Un <strong>vector unitario</strong> es aquel cuyo módulo es 1. Dado un vector cualquiera, se puede obtener su unitario asociado dividiendo por su módulo.</p>
+
+    <div class="definicion"><p><em>u</em>⃗ = <em>v</em>⃗ / |<em>v</em>⃗| &nbsp;&nbsp; con &nbsp; |<em>u</em>⃗| = 1</p></div>
+
+    <!-- 2 -->
+    <h2 id="componentes">2. Componentes y módulo</h2>
+    <p>En el plano cartesiano, un vector se escribe mediante sus <strong>componentes</strong>:</p>
+
+    <div class="ecuacion"><em>v</em>⃗ = (v<sub>x</sub>, v<sub>y</sub>)</div>
+
+    <p>donde v<sub>x</sub> es la componente horizontal y v<sub>y</sub> la componente vertical. Su <strong>módulo</strong> se calcula con el teorema de Pitágoras:</p>
+
+    <div class="definicion"><p>|<em>v</em>⃗| = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)</p></div>
+
+    <p>La <strong>dirección</strong> (ángulo respecto al eje positivo <em>x</em>) se obtiene con:</p>
+
+    <div class="definicion"><p>θ = arctan(v<sub>y</sub> / v<sub>x</sub>)</p></div>
+
+    <p>En el espacio, un vector tiene tres componentes: <em>v</em>⃗ = (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>), y su módulo es |<em>v</em>⃗| = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup> + v<sub>z</sub><sup>2</sup>).</p>
+
+    <!-- 3 -->
+    <h2 id="operaciones">3. Operaciones</h2>
+
+    <h3>3.1 Suma y resta</h3>
+    <p>Para sumar o restar vectores se opera componente a componente:</p>
+
+    <div class="definicion"><p>(<em>u</em>⃗ ± <em>v</em>⃗) = (u<sub>x</sub> ± v<sub>x</sub>, u<sub>y</sub> ± v<sub>y</sub>)</p></div>
+
+    <p>Gráficamente, la suma se obtiene con la <strong>regla del paralelogramo</strong> o colocando un vector a continuación del otro (método del polígono).</p>
+
+    <div class="ecuacion">
+      <span class="op">(2, 3) + (1, −1) = (3, 2)</span>
+    </div>
+    <div class="ecuacion">
+      <span class="op">(2, 3) − (1, −1) = (1, 4)</span>
+    </div>
+
+    <h3>3.2 Producto por un escalar</h3>
+    <p>Al multiplicar un vector por un número (escalar), cada componente se multiplica por ese número. El módulo queda multiplicado por el valor absoluto del escalar, y el sentido se invierte si el escalar es negativo.</p>
+
+    <div class="definicion"><p>k·<em>v</em>⃗ = (k·v<sub>x</sub>, k·v<sub>y</sub>)</p></div>
+
+    <div class="ecuacion"><span class="op">3 ·</span><span class="op">(1, −2) = (3, −6)</span></div>
+
+    <!-- 4 -->
+    <h2 id="producto-escalar">4. Producto escalar</h2>
+    <p>El <strong>producto escalar</strong> (o producto punto) de dos vectores es un <strong>número</strong>, no un vector. Se define de dos formas equivalentes:</p>
+
+    <div class="definicion">
+      <p><strong>Forma analítica:</strong> <em>u</em>⃗ · <em>v</em>⃗ = u<sub>x</sub>v<sub>x</sub> + u<sub>y</sub>v<sub>y</sub></p>
+      <p><strong>Forma geométrica:</strong> <em>u</em>⃗ · <em>v</em>⃗ = |<em>u</em>⃗| · |<em>v</em>⃗| · cos θ</p>
+      <p>donde θ es el ángulo entre ambos vectores.</p>
+    </div>
+
+    <p>Con el producto escalar se puede calcular el ángulo entre dos vectores:</p>
+
+    <div class="definicion"><p>cos θ = (<em>u</em>⃗ · <em>v</em>⃗) / (|<em>u</em>⃗| · |<em>v</em>⃗|)</p></div>
+
+    <p>Dos vectores son <strong>perpendiculares</strong> (ortogonales) si y solo si su producto escalar es cero: <em>u</em>⃗ · <em>v</em>⃗ = 0.</p>
+
+    <!-- 5 -->
+    <h2 id="producto-vectorial">5. Producto vectorial</h2>
+    <p>El <strong>producto vectorial</strong> (o producto cruz) de dos vectores en el espacio es un <strong>vector</strong> perpendicular a ambos. Se calcula con un determinante:</p>
+
+    <div class="definicion">
+      <p><em>u</em>⃗ × <em>v</em>⃗ = (u<sub>y</sub>v<sub>z</sub> − u<sub>z</sub>v<sub>y</sub>, &nbsp; u<sub>z</sub>v<sub>x</sub> − u<sub>x</sub>v<sub>z</sub>, &nbsp; u<sub>x</sub>v<sub>y</sub> − u<sub>y</sub>v<sub>x</sub>)</p>
+    </div>
+
+    <p>Su módulo es |<em>u</em>⃗ × <em>v</em>⃗| = |<em>u</em>⃗| · |<em>v</em>⃗| · sen θ, y coincide con el área del paralelogramo que forman ambos vectores.</p>
+
+    <!-- 6 -->
+    <h2 id="propiedades">6. Propiedades importantes</h2>
+    <ul>
+      <li><strong>Suma:</strong> es conmutativa (<em>u</em>⃗ + <em>v</em>⃗ = <em>v</em>⃗ + <em>u</em>⃗) y asociativa.</li>
+      <li><strong>Elemento neutro:</strong> el vector nulo 0⃗ = (0, 0) cumple <em>v</em>⃗ + 0⃗ = <em>v</em>⃗.</li>
+      <li><strong>Opuesto:</strong> −<em>v</em>⃗ tiene el mismo módulo y dirección, pero sentido contrario.</li>
+      <li><strong>Producto escalar:</strong> es conmutativo, <em>u</em>⃗ · <em>v</em>⃗ = <em>v</em>⃗ · <em>u</em>⃗, y distributivo respecto a la suma.</li>
+      <li><strong>Producto vectorial:</strong> es anticonmutativo, <em>u</em>⃗ × <em>v</em>⃗ = −(<em>v</em>⃗ × <em>u</em>⃗).</li>
+      <li><strong>Paralelismo:</strong> dos vectores son paralelos si <em>u</em>⃗ × <em>v</em>⃗ = 0⃗, o equivalentemente si sus componentes son proporcionales.</li>
+    </ul>
+
+    <!-- 7 -->
+    <h2 id="resueltos">7. Ejercicios resueltos</h2>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 1 · Módulo y dirección</div>
+      <p>Dado <em>v</em>⃗ = (3, 4), calcular su módulo y su dirección.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Calcular el módulo:</p>
+        <p>|<em>v</em>⃗| = √(3<sup>2</sup> + 4<sup>2</sup>) = √(9 + 16) = √25 = 5</p>
+        <p><strong>Paso 2.</strong> Calcular la dirección:</p>
+        <p>θ = arctan(4/3) ≈ 53,13°</p>
+      </div>
+      <div class="resultado">Resultado: |<em>v</em>⃗| = 5 y θ ≈ 53,13°.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 2 · Suma y producto por escalar</div>
+      <p>Dados <em>u</em>⃗ = (2, −1) y <em>v</em>⃗ = (4, 3), calcular 2<em>u</em>⃗ + <em>v</em>⃗.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Multiplicar <em>u</em>⃗ por 2:</p>
+        <div class="ecuacion"><span class="op">2<em>u</em>⃗ = (4, −2)</span></div>
+        <p><strong>Paso 2.</strong> Sumar componente a componente con <em>v</em>⃗:</p>
+        <div class="ecuacion"><span class="op">(4, −2) + (4, 3) = (8, 1)</span></div>
+      </div>
+      <div class="resultado">Resultado: 2<em>u</em>⃗ + <em>v</em>⃗ = (8, 1).</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 3 · Producto escalar y ángulo</div>
+      <p>Dados <em>u</em>⃗ = (1, 2) y <em>v</em>⃗ = (3, −1), calcular su producto escalar y el ángulo entre ellos.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Producto escalar:</p>
+        <p><em>u</em>⃗ · <em>v</em>⃗ = 1·3 + 2·(−1) = 3 − 2 = 1</p>
+        <p><strong>Paso 2.</strong> Calcular los módulos:</p>
+        <p>|<em>u</em>⃗| = √(1 + 4) = √5 &nbsp;&nbsp; |<em>v</em>⃗| = √(9 + 1) = √10</p>
+        <p><strong>Paso 3.</strong> Aplicar la fórmula del ángulo:</p>
+        <p>cos θ = 1 / (√5 · √10) = 1 / √50 ≈ 0,1414</p>
+        <p>θ ≈ 81,87°</p>
+      </div>
+      <div class="resultado">Resultado: <em>u</em>⃗ · <em>v</em>⃗ = 1 y θ ≈ 81,87°.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 4 · Vector unitario</div>
+      <p>Hallar el vector unitario asociado a <em>v</em>⃗ = (6, 8).</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Calcular el módulo: |<em>v</em>⃗| = √(36 + 64) = √100 = 10.</p>
+        <p><strong>Paso 2.</strong> Dividir cada componente por el módulo:</p>
+        <div class="ecuacion"><span class="op"><em>u</em>⃗ = (6/10, 8/10) = (3/5, 4/5)</span></div>
+        <p><strong>Comprobación:</strong> |<em>u</em>⃗| = √(9/25 + 16/25) = √(25/25) = 1 ✓</p>
+      </div>
+      <div class="resultado">Resultado: <em>u</em>⃗ = (3/5, 4/5).</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 5 · Perpendicularidad</div>
+      <p>Determinar si <em>u</em>⃗ = (2, 3) y <em>v</em>⃗ = (6, −4) son perpendiculares.</p>
+      <div class="pasos">
+        <p>Calcular el producto escalar:</p>
+        <p><em>u</em>⃗ · <em>v</em>⃗ = 2·6 + 3·(−4) = 12 − 12 = 0</p>
+        <p>Como el producto escalar es cero, los vectores son perpendiculares.</p>
+      </div>
+      <div class="resultado">Resultado: sí, son perpendiculares (ortogonales).</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 6 · Producto vectorial</div>
+      <p>Calcular <em>u</em>⃗ × <em>v</em>⃗ con <em>u</em>⃗ = (1, 2, 3) y <em>v</em>⃗ = (4, 5, 6).</p>
+      <div class="pasos">
+        <p>Aplicar la fórmula componente a componente:</p>
+        <p>Primera componente: 2·6 − 3·5 = 12 − 15 = −3</p>
+        <p>Segunda componente: 3·4 − 1·6 = 12 − 6 = 6</p>
+        <p>Tercera componente: 1·5 − 2·4 = 5 − 8 = −3</p>
+      </div>
+      <div class="resultado">Resultado: <em>u</em>⃗ × <em>v</em>⃗ = (−3, 6, −3).</div>
+    </div>
+
+    <!-- 8 -->
+    <h2 id="propuestos">8. Ejercicios propuestos</h2>
+    <p>Intenta resolverlos y luego abre la respuesta para comprobar.</p>
+
+    <p><strong>1.</strong> Dados <em>u</em>⃗ = (5, −2) y <em>v</em>⃗ = (−1, 4), calcula <em>u</em>⃗ + <em>v</em>⃗ y <em>u</em>⃗ · <em>v</em>⃗.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <div class="ecuacion"><span class="op"><em>u</em>⃗ + <em>v</em>⃗ = (4, 2)</span><span class="op">&nbsp;&nbsp;&nbsp;<em>u</em>⃗ · <em>v</em>⃗ = 5·(−1) + (−2)·4 = −5 − 8 = −13</span></div>
+    </details>
+
+    <p><strong>2.</strong> Calcula el módulo de <em>w</em>⃗ = (−3, 4).</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>|<em>w</em>⃗| = √(9 + 16) = √25 = <strong>5</strong></p>
+    </details>
+
+    <p><strong>3.</strong> Halla el vector unitario asociado a <em>v</em>⃗ = (0, −5).</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>|<em>v</em>⃗| = 5, entonces:</p>
+      <div class="ecuacion"><span class="op"><em>u</em>⃗ = (0/5, −5/5) = (0, −1)</span></div>
+    </details>
+
+    <p><strong>4.</strong> Determina si <em>a</em>⃗ = (1, 4) y <em>b</em>⃗ = (8, −2) son perpendiculares.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p><em>a</em>⃗ · <em>b</em>⃗ = 1·8 + 4·(−2) = 8 − 8 = 0, por lo tanto <strong>sí son perpendiculares</strong>.</p>
+    </details>
+  </main>
+
+  <footer>Wiki Mate</footer>
+
 </body>
 </html>
