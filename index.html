@@ -2,8 +2,137 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title> pagina pro </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki Mate</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-</body>
+<body>
+
+  <main>
+    <h1>Wiki Mate</h1>
+    <p class="subtitulo">La enciclopedia de matemáticas</p>
+    <div class="linea"></div>
+
+    <div class="buscador">
+      <input
+        type="search"
+        id="buscar"
+        placeholder="Buscar un tema…"
+        autocomplete="off"
+        autofocus
+        aria-label="Buscar un tema">
+      <ul class="sugerencias" id="sugerencias" role="listbox"></ul>
+    </div>
+
+    <section class="indice">
+      <h2>Temas</h2>
+      <ul id="lista-temas"></ul>
+    </section>
+  </main>
+
+  <footer>Wiki Mate</footer>
+
+  <script>
+    // Lista de páginas (los nombres de archivo respetan mayúsculas/minúsculas de la carpeta)
+    const paginas = [
+      { titulo: "Exponenciales", archivo: "exponenciales.html", desc: "Funciones y propiedades exponenciales" },
+      { titulo: "Funciones",     archivo: "funciones.html",     desc: "Dominio, rango y tipos de funciones" },
+      { titulo: "Logaritmos",    archivo: "Logaritmos.html",    desc: "Definición y propiedades de los logaritmos" },
+      { titulo: "Matrices",      archivo: "matrices.html",      desc: "Operaciones y propiedades de matrices" },
+      { titulo: "Sucesiones",    archivo: "sucesiones.html",    desc: "Sucesiones aritméticas y geométricas" },
+      { titulo: "Sumatorias",    archivo: "sumatorias.html",    desc: "Notación sigma y sumas notables" },
+      { titulo: "Trigonometría", archivo: "trigonometria.html", desc: "Razones, identidades y ecuaciones" },
+      { titulo: "Vectores",      archivo: "vectores.html",      desc: "Álgebra y geometría vectorial" }
+    ];
+
+    const input = document.getElementById("buscar");
+    const lista = document.getElementById("sugerencias");
+    const temas = document.getElementById("lista-temas");
+    let activo = -1;
+    let resultados = [];
+
+    // Quita tildes y pasa a minúsculas para buscar de forma flexible
+    const normalizar = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const ruta = p => "paginas/" + p.archivo;
+
+    // Índice de temas
+    paginas.forEach(p => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = ruta(p);
+      a.textContent = p.titulo;
+      li.appendChild(a);
+      temas.appendChild(li);
+    });
+
+    function mostrar() {
+      const q = normalizar(input.value.trim());
+      lista.innerHTML = "";
+      activo = -1;
+
+      if (!q) {
+        resultados = [];
+        lista.classList.remove("abierto");
+        return;
+      }
+
+      resultados = paginas.filter(p =>
+        normalizar(p.titulo).includes(q) || normalizar(p.desc).includes(q)
+      );
+
+      if (resultados.length === 0) {
+        const div = document.createElement("li");
+        div.className = "sin-resultados";
+        div.textContent = "No se encontraron temas.";
+        lista.appendChild(div);
+      } else {
+        resultados.forEach(p => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = ruta(p);
+          a.innerHTML = "<strong></strong><small></small>";
+          a.querySelector("strong").textContent = p.titulo;
+          a.querySelector("small").textContent = p.desc;
+          li.appendChild(a);
+          lista.appendChild(li);
+        });
+      }
+      lista.classList.add("abierto");
+    }
+
+    function marcar(i) {
+      const items = lista.querySelectorAll("li");
+      items.forEach(li => li.classList.remove("activo"));
+      if (i >= 0 && items[i]) items[i].classList.add("activo");
+    }
+
+    input.addEventListener("input", mostrar);
+    input.addEventListener("focus", mostrar);
+
+    input.addEventListener("keydown", e => {
+      if (!resultados.length) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activo = (activo + 1) % resultados.length;
+        marcar(activo);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activo = (activo - 1 + resultados.length) % resultados.length;
+        marcar(activo);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const destino = resultados[activo >= 0 ? activo : 0];
+        window.location.href = ruta(destino);
+      } else if (e.key === "Escape") {
+        lista.classList.remove("abierto");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".buscador")) lista.classList.remove("abierto");
+    });
+  </script>
 
 </body>
+</html>
