@@ -1,1 +1,235 @@
-ferNANDA
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrices – Wiki Mate</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="matrices">
+
+  <div class="barra"><a href="../index.html">← Wiki Mate</a></div>
+
+  <main>
+    <h1>Matrices</h1>
+    <p class="bajada">De Wiki Mate, la enciclopedia de matemáticas.</p>
+
+    <p>Una <strong>matriz</strong> es un arreglo rectangular de números ordenados en filas y columnas. Se usan para resolver sistemas de ecuaciones, representar transformaciones geométricas, organizar datos y en muchas otras áreas de las matemáticas y la ingeniería.</p>
+
+    <div class="toc">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#definicion">Definición y notación</a></li>
+        <li><a href="#tipos">Tipos de matrices</a></li>
+        <li><a href="#operaciones">Operaciones</a></li>
+        <li><a href="#determinante">Determinante</a></li>
+        <li><a href="#inversa">Matriz inversa</a></li>
+        <li><a href="#propiedades">Propiedades importantes</a></li>
+        <li><a href="#resueltos">Ejercicios resueltos</a></li>
+        <li><a href="#propuestos">Ejercicios propuestos</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <h2 id="definicion">1. Definición y notación</h2>
+    <p>Una matriz <em>A</em> de <em>m</em> filas y <em>n</em> columnas se dice que tiene <strong>orden</strong> (o dimensión) <em>m</em> × <em>n</em>. Se escribe entre paréntesis o corchetes y se denota con una letra mayúscula.</p>
+
+    <div class="ecuacion"><em>A</em> =<table class="matriz"><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr><tr><td>a<sub>21</sub></td><td>a<sub>22</sub></td><td>a<sub>23</sub></td></tr></table></div>
+
+    <div class="definicion">
+      <p>Cada número de la matriz es un <strong>elemento</strong> y se escribe a<sub>ij</sub>: el primer subíndice <em>i</em> indica la <strong>fila</strong> y el segundo <em>j</em> la <strong>columna</strong>. Se anota <em>A</em> = (a<sub>ij</sub>).</p>
+    </div>
+
+    <p><strong>Ejemplo.</strong> La matriz siguiente es de orden 2 × 3 (2 filas, 3 columnas). Su elemento a<sub>23</sub> está en la fila 2 y columna 3, y vale 6.</p>
+    <div class="ecuacion"><em>A</em> =<table class="matriz"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table></div>
+
+    <!-- 2 -->
+    <h2 id="tipos">2. Tipos de matrices</h2>
+    <div class="scroll">
+    <table class="tabla">
+      <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+      <tr><td>Matriz fila</td><td>Tiene una sola fila (orden 1 × n).</td><td><table class="matriz"><tr><td>2</td><td>−1</td><td>5</td></tr></table></td></tr>
+      <tr><td>Matriz columna</td><td>Tiene una sola columna (orden m × 1).</td><td><table class="matriz"><tr><td>3</td></tr><tr><td>0</td></tr><tr><td>7</td></tr></table></td></tr>
+      <tr><td>Matriz cuadrada</td><td>Mismo número de filas y columnas (m = n). Su <em>diagonal principal</em> va de a<sub>11</sub> hasta a<sub>nn</sub>.</td><td><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table></td></tr>
+      <tr><td>Matriz nula</td><td>Todos sus elementos son 0.</td><td><table class="matriz"><tr><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td></tr></table></td></tr>
+      <tr><td>Matriz diagonal</td><td>Cuadrada, con ceros fuera de la diagonal principal.</td><td><table class="matriz"><tr><td>5</td><td>0</td><td>0</td></tr><tr><td>0</td><td>−2</td><td>0</td></tr><tr><td>0</td><td>0</td><td>3</td></tr></table></td></tr>
+      <tr><td>Matriz identidad (<em>I</em>)</td><td>Diagonal con unos en la diagonal principal. Es el elemento neutro del producto: A·I = I·A = A.</td><td><table class="matriz"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></td></tr>
+      <tr><td>Triangular superior</td><td>Cuadrada, con ceros debajo de la diagonal principal.</td><td><table class="matriz"><tr><td>1</td><td>4</td><td>2</td></tr><tr><td>0</td><td>3</td><td>5</td></tr><tr><td>0</td><td>0</td><td>6</td></tr></table></td></tr>
+      <tr><td>Matriz simétrica</td><td>Cuadrada donde a<sub>ij</sub> = a<sub>ji</sub>; es decir, <em>A</em> = <em>A</em><sup>T</sup>.</td><td><table class="matriz"><tr><td>1</td><td>7</td><td>2</td></tr><tr><td>7</td><td>3</td><td>−4</td></tr><tr><td>2</td><td>−4</td><td>5</td></tr></table></td></tr>
+    </table>
+    </div>
+
+    <!-- 3 -->
+    <h2 id="operaciones">3. Operaciones</h2>
+
+    <h3>3.1 Suma y resta</h3>
+    <p>Solo se pueden sumar o restar matrices <strong>del mismo orden</strong>. La operación se hace elemento a elemento:</p>
+    <div class="definicion"><p>(<em>A</em> ± <em>B</em>)<sub>ij</sub> = a<sub>ij</sub> ± b<sub>ij</sub></p></div>
+    <div class="ecuacion"><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table><span class="op">+</span><table class="matriz"><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>6</td><td>8</td></tr><tr><td>10</td><td>12</td></tr></table></div>
+    <div class="ecuacion"><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table><span class="op">−</span><table class="matriz"><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>−4</td><td>−4</td></tr><tr><td>−4</td><td>−4</td></tr></table></div>
+
+    <h3>3.2 Producto por un escalar</h3>
+    <p>Para multiplicar una matriz por un número (escalar) se multiplica cada elemento por ese número.</p>
+    <div class="ecuacion"><span class="op">3 ·</span><table class="matriz"><tr><td>1</td><td>−2</td></tr><tr><td>0</td><td>4</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>3</td><td>−6</td></tr><tr><td>0</td><td>12</td></tr></table></div>
+
+    <h3>3.3 Producto de matrices</h3>
+    <p>Se puede calcular <em>A</em>·<em>B</em> solo si el número de <strong>columnas de <em>A</em></strong> es igual al número de <strong>filas de <em>B</em></strong>. Si <em>A</em> es de orden m × n y <em>B</em> de orden n × p, el resultado es de orden <strong>m × p</strong>.</p>
+    <div class="definicion">
+      <p>c<sub>ij</sub> = a<sub>i1</sub>·b<sub>1j</sub> + a<sub>i2</sub>·b<sub>2j</sub> + … + a<sub>in</sub>·b<sub>nj</sub></p>
+      <p>Cada elemento se obtiene multiplicando la fila <em>i</em> de <em>A</em> por la columna <em>j</em> de <em>B</em>, y sumando los productos.</p>
+    </div>
+    <p>Atención: el producto de matrices <strong>no es conmutativo</strong>; en general <em>A</em>·<em>B</em> ≠ <em>B</em>·<em>A</em>.</p>
+    <div class="ecuacion"><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table><span class="op">·</span><table class="matriz"><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td></tr></table></div>
+    <div class="ecuacion"><table class="matriz"><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table><span class="op">·</span><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td></tr></table></div>
+
+    <h3>3.4 Matriz transpuesta</h3>
+    <p>La transpuesta de <em>A</em>, escrita <em>A</em><sup>T</sup>, se obtiene intercambiando filas por columnas: la fila <em>i</em> de <em>A</em> pasa a ser la columna <em>i</em> de <em>A</em><sup>T</sup>. Si <em>A</em> es m × n, entonces <em>A</em><sup>T</sup> es n × m.</p>
+    <div class="ecuacion"><table class="matriz"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table><sup>T</sup><span class="op">=</span><table class="matriz"><tr><td>1</td><td>4</td></tr><tr><td>2</td><td>5</td></tr><tr><td>3</td><td>6</td></tr></table></div>
+
+    <!-- 4 -->
+    <h2 id="determinante">4. Determinante</h2>
+    <p>El <strong>determinante</strong> es un número asociado a cada matriz cuadrada <em>A</em>, que se escribe det(<em>A</em>) o |<em>A</em>|. Indica, entre otras cosas, si la matriz tiene inversa.</p>
+
+    <h3>Determinante de orden 2</h3>
+    <div class="definicion">
+      <div class="ecuacion"><span class="op">det</span><table class="matriz"><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table><span class="op">= a·d − b·c</span></div>
+    </div>
+
+    <h3>Determinante de orden 3 (regla de Sarrus)</h3>
+    <p>Se suman los productos de la diagonal principal y de sus dos paralelas, y se restan los productos de la diagonal secundaria y de sus dos paralelas:</p>
+    <div class="definicion">
+      <p>det(<em>A</em>) = (a<sub>11</sub>a<sub>22</sub>a<sub>33</sub> + a<sub>12</sub>a<sub>23</sub>a<sub>31</sub> + a<sub>13</sub>a<sub>21</sub>a<sub>32</sub>) − (a<sub>13</sub>a<sub>22</sub>a<sub>31</sub> + a<sub>11</sub>a<sub>23</sub>a<sub>32</sub> + a<sub>12</sub>a<sub>21</sub>a<sub>33</sub>)</p>
+    </div>
+
+    <!-- 5 -->
+    <h2 id="inversa">5. Matriz inversa</h2>
+    <p>Una matriz cuadrada <em>A</em> es <strong>invertible</strong> si existe otra matriz <em>A</em><sup>−1</sup> tal que:</p>
+    <div class="definicion"><p><em>A</em>·<em>A</em><sup>−1</sup> = <em>A</em><sup>−1</sup>·<em>A</em> = <em>I</em></p></div>
+    <p>Una matriz tiene inversa si y solo si su determinante es distinto de cero (det(<em>A</em>) ≠ 0). Si det(<em>A</em>) = 0, la matriz se llama <strong>singular</strong>.</p>
+
+    <h3>Inversa de una matriz 2 × 2</h3>
+    <div class="definicion">
+      <div class="ecuacion"><table class="matriz"><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table><sup>−1</sup><span class="op">=</span><span class="op">1 / (ad − bc) ·</span><table class="matriz"><tr><td>d</td><td>−b</td></tr><tr><td>−c</td><td>a</td></tr></table></div>
+      <p>Es decir: se intercambian los elementos de la diagonal principal, se cambia el signo de los de la otra diagonal y se divide todo por el determinante.</p>
+    </div>
+
+    <!-- 6 -->
+    <h2 id="propiedades">6. Propiedades importantes</h2>
+    <ul>
+      <li><strong>Suma:</strong> es conmutativa (<em>A</em> + <em>B</em> = <em>B</em> + <em>A</em>) y asociativa.</li>
+      <li><strong>Producto:</strong> es asociativo, (<em>AB</em>)<em>C</em> = <em>A</em>(<em>BC</em>), y distributivo, <em>A</em>(<em>B</em> + <em>C</em>) = <em>AB</em> + <em>AC</em>, pero <strong>no conmutativo</strong>.</li>
+      <li><strong>Identidad:</strong> <em>A</em>·<em>I</em> = <em>I</em>·<em>A</em> = <em>A</em>.</li>
+      <li><strong>Transpuesta:</strong> (<em>A</em> + <em>B</em>)<sup>T</sup> = <em>A</em><sup>T</sup> + <em>B</em><sup>T</sup>; (<em>AB</em>)<sup>T</sup> = <em>B</em><sup>T</sup><em>A</em><sup>T</sup>; (<em>A</em><sup>T</sup>)<sup>T</sup> = <em>A</em>.</li>
+      <li><strong>Determinante:</strong> det(<em>AB</em>) = det(<em>A</em>)·det(<em>B</em>); det(<em>A</em><sup>T</sup>) = det(<em>A</em>).</li>
+      <li><strong>Inversa:</strong> (<em>AB</em>)<sup>−1</sup> = <em>B</em><sup>−1</sup><em>A</em><sup>−1</sup>.</li>
+    </ul>
+
+    <!-- 7 -->
+    <h2 id="resueltos">7. Ejercicios resueltos</h2>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 1 · Combinación de operaciones</div>
+      <p>Dadas <em>A</em> = <table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>0</td><td>3</td></tr></table> y <em>B</em> = <table class="matriz"><tr><td>2</td><td>−1</td></tr><tr><td>4</td><td>0</td></tr></table>, calcular 2<em>A</em> + <em>B</em><sup>T</sup>.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Multiplicar <em>A</em> por 2:</p>
+        <div class="ecuacion"><span class="op">2<em>A</em> =</span><table class="matriz"><tr><td>2</td><td>4</td></tr><tr><td>0</td><td>6</td></tr></table></div>
+        <p><strong>Paso 2.</strong> Calcular la transpuesta de <em>B</em> (intercambiar filas y columnas):</p>
+        <div class="ecuacion"><em>B</em><sup>T</sup> =<table class="matriz"><tr><td>2</td><td>4</td></tr><tr><td>−1</td><td>0</td></tr></table></div>
+        <p><strong>Paso 3.</strong> Sumar elemento a elemento:</p>
+        <div class="ecuacion"><table class="matriz"><tr><td>2</td><td>4</td></tr><tr><td>0</td><td>6</td></tr></table><span class="op">+</span><table class="matriz"><tr><td>2</td><td>4</td></tr><tr><td>−1</td><td>0</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>4</td><td>8</td></tr><tr><td>−1</td><td>6</td></tr></table></div>
+      </div>
+      <div class="resultado">Resultado: 2<em>A</em> + <em>B</em><sup>T</sup> = <table class="matriz"><tr><td>4</td><td>8</td></tr><tr><td>−1</td><td>6</td></tr></table></div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 2 · Producto de matrices de distinto orden</div>
+      <p>Calcular <em>A</em>·<em>B</em> con <em>A</em> = <table class="matriz"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table> (2 × 3) y <em>B</em> = <table class="matriz"><tr><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td></tr><tr><td>11</td><td>12</td></tr></table> (3 × 2).</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Verificar que se puede: <em>A</em> tiene 3 columnas y <em>B</em> tiene 3 filas, así que se puede multiplicar. El resultado será de orden 2 × 2.</p>
+        <p><strong>Paso 2.</strong> Calcular cada elemento (fila de <em>A</em> por columna de <em>B</em>):</p>
+        <p>c<sub>11</sub> = 1·7 + 2·9 + 3·11 = 7 + 18 + 33 = 58</p>
+        <p>c<sub>12</sub> = 1·8 + 2·10 + 3·12 = 8 + 20 + 36 = 64</p>
+        <p>c<sub>21</sub> = 4·7 + 5·9 + 6·11 = 28 + 45 + 66 = 139</p>
+        <p>c<sub>22</sub> = 4·8 + 5·10 + 6·12 = 32 + 50 + 72 = 154</p>
+      </div>
+      <div class="resultado">Resultado: <em>A</em>·<em>B</em> = <table class="matriz"><tr><td>58</td><td>64</td></tr><tr><td>139</td><td>154</td></tr></table></div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 3 · Determinante de orden 2</div>
+      <p>Calcular el determinante de <em>A</em> = <table class="matriz"><tr><td>3</td><td>1</td></tr><tr><td>2</td><td>4</td></tr></table>.</p>
+      <div class="pasos">
+        <p>det(<em>A</em>) = 3·4 − 1·2 = 12 − 2 = 10</p>
+      </div>
+      <div class="resultado">Resultado: det(<em>A</em>) = 10 (como es distinto de cero, <em>A</em> es invertible).</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 4 · Determinante de orden 3 (Sarrus)</div>
+      <p>Calcular el determinante de <em>M</em> = <table class="matriz"><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>0</td><td>4</td><td>1</td></tr><tr><td>1</td><td>2</td><td>5</td></tr></table>.</p>
+      <div class="pasos">
+        <p><strong>Productos que se suman</strong> (diagonal principal y paralelas):</p>
+        <p>2·4·5 = 40 &nbsp;·&nbsp; 1·1·1 = 1 &nbsp;·&nbsp; 3·0·2 = 0 &nbsp;→&nbsp; suma = 41</p>
+        <p><strong>Productos que se restan</strong> (diagonal secundaria y paralelas):</p>
+        <p>3·4·1 = 12 &nbsp;·&nbsp; 2·1·2 = 4 &nbsp;·&nbsp; 1·0·5 = 0 &nbsp;→&nbsp; suma = 16</p>
+        <p>det(<em>M</em>) = 41 − 16 = 25</p>
+      </div>
+      <div class="resultado">Resultado: det(<em>M</em>) = 25</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 5 · Matriz inversa 2 × 2</div>
+      <p>Hallar la inversa de <em>A</em> = <table class="matriz"><tr><td>4</td><td>7</td></tr><tr><td>2</td><td>6</td></tr></table>.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Calcular el determinante: det(<em>A</em>) = 4·6 − 7·2 = 24 − 14 = 10. Como es distinto de cero, existe la inversa.</p>
+        <p><strong>Paso 2.</strong> Aplicar la fórmula (intercambiar la diagonal principal, cambiar de signo la otra y dividir por el determinante):</p>
+        <div class="ecuacion"><em>A</em><sup>−1</sup> =<span class="op">1/10 ·</span><table class="matriz"><tr><td>6</td><td>−7</td></tr><tr><td>−2</td><td>4</td></tr></table><span class="op">=</span><table class="matriz"><tr><td>3/5</td><td>−7/10</td></tr><tr><td>−1/5</td><td>2/5</td></tr></table></div>
+        <p><strong>Comprobación.</strong> Fila 1 de <em>A</em> por columna 1 de <em>A</em><sup>−1</sup>: 4·(3/5) + 7·(−1/5) = 12/5 − 7/5 = 1. Fila 1 por columna 2: 4·(−7/10) + 7·(2/5) = −14/5 + 14/5 = 0. Lo mismo ocurre con la fila 2, por lo que <em>A</em>·<em>A</em><sup>−1</sup> = <em>I</em>.</p>
+      </div>
+      <div class="resultado">Resultado: <em>A</em><sup>−1</sup> = <table class="matriz"><tr><td>3/5</td><td>−7/10</td></tr><tr><td>−1/5</td><td>2/5</td></tr></table></div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 6 · Resolver un sistema de ecuaciones con la inversa</div>
+      <p>Resolver el sistema:</p>
+      <div class="ecuacion"><span class="op">4<em>x</em> + 7<em>y</em> = 15</span><span class="op">&nbsp;&nbsp;&nbsp;</span><span class="op">2<em>x</em> + 6<em>y</em> = 10</span></div>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Escribirlo en forma matricial <em>A</em>·<em>X</em> = <em>B</em>:</p>
+        <div class="ecuacion"><table class="matriz"><tr><td>4</td><td>7</td></tr><tr><td>2</td><td>6</td></tr></table><span class="op">·</span><table class="matriz"><tr><td><em>x</em></td></tr><tr><td><em>y</em></td></tr></table><span class="op">=</span><table class="matriz"><tr><td>15</td></tr><tr><td>10</td></tr></table></div>
+        <p><strong>Paso 2.</strong> Despejar <em>X</em> = <em>A</em><sup>−1</sup>·<em>B</em>. La inversa de <em>A</em> se calculó en el ejercicio 5:</p>
+        <div class="ecuacion"><table class="matriz"><tr><td><em>x</em></td></tr><tr><td><em>y</em></td></tr></table><span class="op">=</span><table class="matriz"><tr><td>3/5</td><td>−7/10</td></tr><tr><td>−1/5</td><td>2/5</td></tr></table><span class="op">·</span><table class="matriz"><tr><td>15</td></tr><tr><td>10</td></tr></table></div>
+        <p><em>x</em> = (3/5)·15 + (−7/10)·10 = 9 − 7 = 2</p>
+        <p><em>y</em> = (−1/5)·15 + (2/5)·10 = −3 + 4 = 1</p>
+        <p><strong>Comprobación:</strong> 4·2 + 7·1 = 15 ✓ &nbsp;y&nbsp; 2·2 + 6·1 = 10 ✓</p>
+      </div>
+      <div class="resultado">Resultado: <em>x</em> = 2, &nbsp;<em>y</em> = 1</div>
+    </div>
+
+    <!-- 8 -->
+    <h2 id="propuestos">8. Ejercicios propuestos</h2>
+    <p>Intenta resolverlos y luego abre la respuesta para comprobar.</p>
+
+    <p><strong>1.</strong> Dadas <em>A</em> = <table class="matriz"><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>3</td></tr></table> y <em>B</em> = <table class="matriz"><tr><td>4</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table>, calcula <em>A</em> + <em>B</em> y <em>A</em>·<em>B</em>.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <div class="ecuacion"><em>A</em> + <em>B</em> =<table class="matriz"><tr><td>5</td><td>1</td></tr><tr><td>2</td><td>5</td></tr></table><span class="op">&nbsp;&nbsp;&nbsp;<em>A</em>·<em>B</em> =</span><table class="matriz"><tr><td>4</td><td>1</td></tr><tr><td>8</td><td>8</td></tr></table></div>
+    </details>
+
+    <p><strong>2.</strong> Calcula el determinante de <table class="matriz"><tr><td>5</td><td>2</td></tr><tr><td>3</td><td>1</td></tr></table>.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>5·1 − 2·3 = 5 − 6 = <strong>−1</strong></p>
+    </details>
+
+    <p><strong>3.</strong> Halla la inversa de <table class="matriz"><tr><td>2</td><td>1</td></tr><tr><td>5</td><td>3</td></tr></table>.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>det = 2·3 − 1·5 = 1, entonces:</p>
+      <div class="ecuacion"><em>A</em><sup>−1</sup> =<table class="matriz"><tr><td>3</td><td>−1</td></tr><tr><td>−5</td><td>2</td></tr></table></div>
+    </details>
+  </main>
+
+  <footer>Wiki Mate</footer>
+
+</body>
+</html>
