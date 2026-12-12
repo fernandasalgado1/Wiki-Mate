@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki Mate</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="inicio">
+  <main>
+    <div class="marca">
+      <h1>Wiki Mate</h1>
+      <p class="subtitulo">La enciclopedia de matemáticas</p>
+    </div>
+    <div class="linea"></div>
+
+    <div class="buscador">
+      <input
+        type="search"
+        id="buscar"
+        placeholder="Buscar un tema…"
+        autocomplete="off"
+        autofocus
+        aria-label="Buscar un tema">
+      <ul class="sugerencias" id="sugerencias" role="listbox"></ul>
+    </div>
+
+    <section class="indice">
+      <h2>Temas</h2>
+      <ul id="lista-temas"></ul>
+    </section>
+  </main>
+
+  <div class="pista-gallina">
+    <div class="gallina-caminante" id="gallina-caminante">
+      <aside class="consejo-gallina" role="note">
+        <strong>Consejo matemático</strong>
+        <span id="consejo-gallina"></span>
+      </aside>
+      <svg class="gallina-andante" viewBox="0 0 128 96" aria-hidden="true" focusable="false">
+      <g class="patas" fill="none" stroke="#9b4c17" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <path class="pata pata-a" d="M45 73 L42 87 M42 87 L34 90 M42 87 L48 90"></path>
+        <path class="pata pata-b" d="M67 73 L70 87 M70 87 L64 90 M70 87 L78 89"></path>
+      </g>
+      <path d="M30 51 C14 40 17 31 32 41 C28 27 40 25 45 45 Z" fill="#d9912b" stroke="#8f4e17" stroke-width="2.5"></path>
+      <g class="gallina-cuerpo">
+        <ellipse cx="56" cy="59" rx="34" ry="22" fill="#f3bd4d" stroke="#8f4e17" stroke-width="2.5"></ellipse>
+        <path d="M36 58 C44 45 65 45 75 58 C69 74 48 77 36 58 Z" fill="#ffdc82" stroke="#d9912b" stroke-width="2"></path>
+        <path d="M72 48 C72 34 78 24 88 24 C99 24 105 33 103 43 L96 55 Z" fill="#f3bd4d" stroke="#8f4e17" stroke-width="2.5"></path>
+        <circle cx="89" cy="35" r="17" fill="#f3bd4d" stroke="#8f4e17" stroke-width="2.5"></circle>
+        <path d="M78 22 C73 13 81 10 86 20 C87 9 96 10 94 21 C102 14 108 20 100 27 Z" fill="#d94b3d" stroke="#9f3029" stroke-width="2"></path>
+        <path d="M104 33 L119 39 L104 44 Z" fill="#e88627" stroke="#9b4c17" stroke-width="2"></path>
+        <circle cx="94" cy="32" r="2.5" fill="#26211d"></circle>
+        <path d="M101 48 C106 48 107 53 103 55 C100 54 99 51 101 48 Z" fill="#d94b3d"></path>
+      </g>
+      </svg>
+    </div>
+  </div>
+
+  <footer>Wiki Mate</footer>
+
+  <script>
+    // Lista de páginas (los nombres de archivo respetan mayúsculas/minúsculas de la carpeta)
+    const paginas = [
+      { titulo: "Exponenciales", archivo: "exponenciales.html", desc: "Funciones y propiedades exponenciales" },
+      { titulo: "Funciones",     archivo: "funciones.html",     desc: "Dominio, rango y tipos de funciones" },
+      { titulo: "Logaritmos",    archivo: "Logaritmos.html",    desc: "Definición y propiedades de los logaritmos" },
+      { titulo: "Matrices",      archivo: "matrices.html",      desc: "Operaciones y propiedades de matrices" },
+      { titulo: "Sucesiones",    archivo: "sucesiones.html",    desc: "Sucesiones aritméticas y geométricas" },
+      { titulo: "Sumatorias",    archivo: "sumatorias.html",    desc: "Notación sigma y sumas notables" },
+      { titulo: "Trigonometría", archivo: "trigonometria.html", desc: "Razones, identidades y ecuaciones" },
+      { titulo: "Vectores",      archivo: "vectores.html",      desc: "Álgebra y geometría vectorial" }
+    ];
+
+    const input = document.getElementById("buscar");
+    const lista = document.getElementById("sugerencias");
+    const temas = document.getElementById("lista-temas");
+    let activo = -1;
+    let resultados = [];
+
+    // Quita tildes y pasa a minúsculas para buscar de forma flexible
+    const normalizar = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const ruta = p => "paginas/" + p.archivo;
+
+    // Índice de temas
+    paginas.forEach(p => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = ruta(p);
+      a.textContent = p.titulo;
+      li.appendChild(a);
+      temas.appendChild(li);
+    });
+
+    function mostrar() {
+      const q = normalizar(input.value.trim());
+      lista.innerHTML = "";
+      activo = -1;
+
+      if (!q) {
+        resultados = [];
+        lista.classList.remove("abierto");
+        return;
+      }
+
+      resultados = paginas.filter(p =>
+        normalizar(p.titulo).includes(q) || normalizar(p.desc).includes(q)
+      );
+
+      if (resultados.length === 0) {
+        const div = document.createElement("li");
+        div.className = "sin-resultados";
+        div.textContent = "No se encontraron temas.";
+        lista.appendChild(div);
+      } else {
+        resultados.forEach(p => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = ruta(p);
+          a.innerHTML = "<strong></strong><small></small>";
+          a.querySelector("strong").textContent = p.titulo;
+          a.querySelector("small").textContent = p.desc;
+          li.appendChild(a);
+          lista.appendChild(li);
+        });
+      }
+      lista.classList.add("abierto");
+    }
+
+    function marcar(i) {
+      const items = lista.querySelectorAll("li");
+      items.forEach(li => li.classList.remove("activo"));
+      if (i >= 0 && items[i]) items[i].classList.add("activo");
+    }
+
+    input.addEventListener("input", mostrar);
+    input.addEventListener("focus", mostrar);
+
+    input.addEventListener("keydown", e => {
+      if (!resultados.length) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activo = (activo + 1) % resultados.length;
+        marcar(activo);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activo = (activo - 1 + resultados.length) % resultados.length;
+        marcar(activo);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const destino = resultados[activo >= 0 ? activo : 0];
+        window.location.href = ruta(destino);
+      } else if (e.key === "Escape") {
+        lista.classList.remove("abierto");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".buscador")) lista.classList.remove("abierto");
+    });
+
+    const consejos = [
+      "Al multiplicar potencias de igual base, suma los exponentes.",
+      "En f(g(x)), aplica primero g.",
+      "El seno y el coseno repiten sus valores cada 360°.",
+      "Una matriz cuadrada es invertible si su determinante no es cero.",
+      "En una sucesión aritmética, la diferencia entre términos es constante.",
+      "log_b(x) = y significa que b^y = x.",
+      "El vector (3, 4) tiene módulo 5.",
+      "En una sumatoria, el índice indica qué términos se suman."
+    ];
+    const consejo = document.getElementById("consejo-gallina");
+    const gallina = document.getElementById("gallina-caminante");
+    const dibujoGallina = document.querySelector(".gallina-andante");
+    let consejoActual = -1;
+
+    function cambiarConsejo() {
+      let siguiente;
+      do {
+        siguiente = Math.floor(Math.random() * consejos.length);
+      } while (siguiente === consejoActual);
+      consejoActual = siguiente;
+      consejo.textContent = consejos[consejoActual];
+    }
+
+    function completarRecorrido() {
+      cambiarConsejo();
+      dibujoGallina.classList.toggle("retrocediendo");
+    }
+
+    cambiarConsejo();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(cambiarConsejo, 10000);
+    } else {
+      gallina.addEventListener("animationiteration", event => {
+        if (event.target === gallina) completarRecorrido();
+      });
+    }
+  </script>
+
+</body>
+</html>

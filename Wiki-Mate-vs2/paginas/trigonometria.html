@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trigonometría – Wiki Mate</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="mate pagina-articulo">
+
+  <header>
+    <a class="volver" href="../index.html">← Wiki Mate</a>
+    <h1>Trigonometría</h1>
+    <p>De Wiki Mate, la enciclopedia de matemáticas.</p>
+  </header>
+
+  <main class="container">
+    <section>
+
+    <p>La <strong>trigonometría</strong> estudia las relaciones entre los ángulos y los lados de los triángulos. Sus razones permiten resolver triángulos y describir fenómenos periódicos como las ondas, las rotaciones y las vibraciones.</p>
+
+    <div class="toc">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#razones">Razones trigonométricas</a></li>
+        <li><a href="#circulo">Círculo unitario y ángulos</a></li>
+        <li><a href="#valores">Ángulos notables</a></li>
+        <li><a href="#identidades">Identidades fundamentales</a></li>
+        <li><a href="#triangulos">Resolución de triángulos</a></li>
+        <li><a href="#resueltos">Ejercicios resueltos</a></li>
+        <li><a href="#calculadora">Calculadora trigonométrica</a></li>
+        <li><a href="#propuestos">Ejercicios propuestos</a></li>
+      </ol>
+    </div>
+
+    <h2 id="razones">1. Razones trigonométricas</h2>
+    <p>En un triángulo rectángulo, respecto de un ángulo agudo θ, los lados se llaman <strong>opuesto</strong>, <strong>adyacente</strong> e <strong>hipotenusa</strong>. Las razones básicas se definen así:</p>
+
+    <div class="definicion">
+      <p>sen θ = lado opuesto / hipotenusa</p>
+      <p>cos θ = lado adyacente / hipotenusa</p>
+      <p>tan θ = lado opuesto / lado adyacente = sen θ / cos θ</p>
+    </div>
+
+    <p>El seno y el coseno comparan cada cateto con la hipotenusa. La tangente compara los dos catetos y no está definida cuando cos θ = 0.</p>
+
+    </section>
+    <section>
+    <h2 id="circulo">2. Círculo unitario y ángulos</h2>
+    <p>El <strong>círculo unitario</strong> tiene radio 1 y centro en el origen. A un ángulo θ le corresponde un punto de coordenadas (cos θ, sen θ); por eso las razones trigonométricas también se definen para cualquier ángulo, no solo para los ángulos agudos de un triángulo.</p>
+
+    <div class="definicion">
+      <p>Una vuelta completa mide 360° o 2π radianes. Para convertir:</p>
+      <p>radianes = grados · π / 180</p>
+      <p>grados = radianes · 180 / π</p>
+    </div>
+
+    <p>En el círculo unitario, el signo de seno depende de la coordenada vertical y el de coseno de la horizontal. La tangente es positiva en los cuadrantes I y III, y negativa en los cuadrantes II y IV.</p>
+
+    </section>
+    <section>
+    <h2 id="valores">3. Ángulos notables</h2>
+    <div class="scroll">
+      <table class="tabla">
+        <tr><th>Ángulo</th><th>Radianes</th><th>sen θ</th><th>cos θ</th><th>tan θ</th></tr>
+        <tr><td>0°</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>30°</td><td>π/6</td><td>1/2</td><td>√3/2</td><td>√3/3</td></tr>
+        <tr><td>45°</td><td>π/4</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+        <tr><td>60°</td><td>π/3</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+        <tr><td>90°</td><td>π/2</td><td>1</td><td>0</td><td>No definida</td></tr>
+      </table>
+    </div>
+
+    </section>
+    <section>
+    <h2 id="identidades">4. Identidades fundamentales</h2>
+    <p>Las identidades relacionan razones trigonométricas y permiten simplificar expresiones o resolver ecuaciones:</p>
+    <div class="definicion">
+      <p><strong>Identidad pitagórica:</strong> sen² θ + cos² θ = 1</p>
+      <p><strong>Relación con la tangente:</strong> tan θ = sen θ / cos θ, siempre que cos θ ≠ 0</p>
+      <p><strong>Otra identidad:</strong> 1 + tan² θ = 1 / cos² θ, siempre que cos θ ≠ 0</p>
+    </div>
+    <p>El seno es una función impar: sen(−θ) = −sen θ. El coseno es par: cos(−θ) = cos θ. Ambas funciones se repiten cada 360° (2π radianes).</p>
+
+    </section>
+    <section>
+    <h2 id="triangulos">5. Resolución de triángulos</h2>
+    <p>Para encontrar lados o ángulos desconocidos se elige una relación que conecte los datos conocidos con la incógnita. En triángulos que no son rectángulos se usan, entre otras, la ley de senos y la ley de cosenos.</p>
+    <div class="definicion">
+      <p><strong>Ley de senos:</strong> a / sen A = b / sen B = c / sen C</p>
+      <p><strong>Ley de cosenos:</strong> c² = a² + b² − 2ab cos C</p>
+    </div>
+    <p>En estas fórmulas, los lados a, b y c están frente a los ángulos A, B y C, respectivamente.</p>
+
+    </section>
+    <section>
+    <h2 id="resueltos">6. Ejercicios resueltos</h2>
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 1 · Hallar un cateto</div>
+      <p>Un triángulo rectángulo tiene hipotenusa 10 y un ángulo de 30°. ¿Cuánto mide el cateto opuesto?</p>
+      <div class="pasos">
+        <p>sen 30° = cateto opuesto / 10</p>
+        <p>Como sen 30° = 1/2, el cateto opuesto es 10 · 1/2 = 5.</p>
+      </div>
+      <div class="resultado">El cateto opuesto mide 5 unidades.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 2 · Aplicar la ley de cosenos</div>
+      <p>Dos lados de un triángulo miden 5 y 7 unidades, y el ángulo comprendido es 60°. Hallar el tercer lado c.</p>
+      <div class="pasos">
+        <p>c² = 5² + 7² − 2·5·7·cos 60°</p>
+        <p>c² = 25 + 49 − 70·(1/2) = 39</p>
+      </div>
+      <div class="resultado">c = √39 ≈ 6,24 unidades.</div>
+    </div>
+
+    </section>
+    <section>
+    <h2 id="calculadora">7. Calculadora trigonométrica</h2>
+    <p>Escribe un ángulo en grados para aproximar su seno, coseno y tangente.</p>
+    <div class="calculadora">
+      <label for="angulo">Ángulo (grados):</label>
+      <input type="number" id="angulo" value="45" step="any">
+      <button type="button" onclick="calcular()">Calcular</button>
+      <div class="resultados" id="resultados" aria-live="polite"></div>
+    </div>
+
+    </section>
+    <section>
+    <h2 id="propuestos">8. Ejercicios propuestos</h2>
+    <p>Intenta resolverlos y luego abre la respuesta para comprobar.</p>
+
+    <p><strong>1.</strong> En un triángulo rectángulo, la hipotenusa mide 12 y un ángulo agudo es 30°. Halla el cateto opuesto.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>sen 30° = cateto opuesto / 12 = 1/2. El cateto opuesto mide <strong>6</strong>.</p>
+    </details>
+
+    <p><strong>2.</strong> Si cos θ = 3/5 y θ es agudo, halla sen θ y tan θ.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>Por sen² θ + cos² θ = 1, sen θ = 4/5. Entonces tan θ = (4/5)/(3/5) = <strong>4/3</strong>.</p>
+    </details>
+
+    <p><strong>3.</strong> Convierte 150° a radianes.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>150 · π/180 = <strong>5π/6</strong> radianes.</p>
+    </details>
+    </section>
+  </main>
+
+  <footer>Wiki Mate</footer>
+
+  <script>
+    function calcular() {
+      const grados = Number.parseFloat(document.getElementById("angulo").value);
+      const salida = document.getElementById("resultados");
+
+      if (!Number.isFinite(grados)) {
+        salida.textContent = "Escribe un número válido.";
+        return;
+      }
+
+      const rad = grados * (Math.PI / 180);
+      const sen = Math.sin(rad);
+      const cos = Math.cos(rad);
+      const tanTexto = Math.abs(cos) < 1e-12 ? "No definida" : Math.tan(rad).toFixed(4);
+
+      salida.innerHTML = `
+        <strong>Seno (sen):</strong> ${sen.toFixed(4)}<br>
+        <strong>Coseno (cos):</strong> ${cos.toFixed(4)}<br>
+        <strong>Tangente (tan):</strong> ${tanTexto}
+      `;
+    }
+
+    document.getElementById("angulo").addEventListener("input", calcular);
+    calcular();
+  </script>
+</body>
+</html>

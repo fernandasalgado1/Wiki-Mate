@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumatoria</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="mate">
+
+    <header>
+        <h1>Sumatoria: Teoría y Propiedades</h1>
+        <p>Guía de matemáticas: definición, fórmulas notables, propiedades, errores comunes y herramienta interactiva.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. DEFINICIÓN -->
+        <section>
+            <h2>1. ¿Qué es una Sumatoria?</h2>
+            <p>Una sumatoria (o sumatorio) es una notación abreviada que usa la letra griega sigma mayúscula (&Sigma;) para representar la suma de muchos términos. En lugar de escribir sumas largas con puntos suspensivos, resume toda la operación en una expresión compacta.</p>
+
+            <div class="formula-box">
+                <span class="c-base">&Sigma;</span><sub class="c-base">i=m</sub><sup class="c-exp">n</sup>
+                <span class="c-arg">f(i)</span> = f(m) + f(m+1) + &hellip; + f(n)
+            </div>
+
+            <div class="legend">
+                <span><strong class="c-base">● i = m:</strong> Índice y límite inferior</span>
+                <span><strong class="c-exp">● n:</strong> Límite superior</span>
+                <span><strong class="c-arg">● f(i):</strong> Término general</span>
+            </div>
+
+            <p class="ejemplo-destacado">
+                <strong>Ejemplo:</strong> <span class="c-base">&Sigma;</span><sub class="c-base">i=1</sub><sup class="c-exp">4</sup> <span class="c-arg">i<sup>2</sup></span> = 1 + 4 + 9 + 16 = <span class="c-exp">30</span>
+            </p>
+
+            <div class="alert-box">
+                <strong>⚠️ Condiciones importantes:</strong>
+                <ul>
+                    <li>El índice <strong>i</strong> recorre números enteros, aumentando de 1 en 1 desde el límite inferior hasta el superior.</li>
+                    <li>Debe cumplirse <em>m &le; n</em>. Si <em>m &gt; n</em>, la sumatoria está vacía y vale 0.</li>
+                    <li>La cantidad de términos es <strong>n &minus; m + 1</strong>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. SUMATORIAS NOTABLES -->
+        <section>
+            <h2>2. Sumatorias Notables</h2>
+            <p>Estas fórmulas permiten calcular sumas largas sin sumar término a término (todas desde i = 1 hasta n):</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Números naturales</h3>
+                    <p class="math">&Sigma; i = n(n+1) / 2</p>
+                    <p>Ejemplo: 1+2+&hellip;+100 = 100&middot;101/2 = 5050</p>
+                </div>
+                <div class="card">
+                    <h3>Cuadrados</h3>
+                    <p class="math">&Sigma; i<sup>2</sup> = n(n+1)(2n+1) / 6</p>
+                    <p>Ejemplo: n = 4 &rarr; 4&middot;5&middot;9/6 = 30</p>
+                </div>
+                <div class="card">
+                    <h3>Cubos</h3>
+                    <p class="math">&Sigma; i<sup>3</sup> = [ n(n+1) / 2 ]<sup>2</sup></p>
+                    <p>Ejemplo: n = 3 &rarr; (3&middot;4/2)<sup>2</sup> = 36</p>
+                </div>
+                <div class="card">
+                    <h3>Constante</h3>
+                    <p class="math">&Sigma; c = c &middot; n</p>
+                    <p>Ejemplo: &Sigma; 5 (n = 6) = 5&middot;6 = 30</p>
+                </div>
+                <div class="card">
+                    <h3>Números impares</h3>
+                    <p class="math">&Sigma; (2i &minus; 1) = n<sup>2</sup></p>
+                    <p>Ejemplo: 1+3+5+7 = 16 = 4<sup>2</sup></p>
+                </div>
+                <div class="card">
+                    <h3>Serie geométrica</h3>
+                    <p class="math">&Sigma;<sub>i=0</sub><sup>n</sup> r<sup>i</sup> = (r<sup>n+1</sup> &minus; 1) / (r &minus; 1)</p>
+                    <p>Con r &ne; 1. Ejemplo: 1+2+4+8 = (2<sup>4</sup>&minus;1)/1 = 15</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROPIEDADES -->
+        <section>
+            <h2>3. Propiedades Fundamentales</h2>
+            <p>Estas reglas permiten simplificar y separar sumatorias:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Fórmula</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Suma de sumatorias</strong></td>
+                        <td class="math">&Sigma;(a<sub>i</sub> + b<sub>i</sub>) = &Sigma;a<sub>i</sub> + &Sigma;b<sub>i</sub></td>
+                        <td class="math">&Sigma;(i + 1) = &Sigma;i + &Sigma;1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Constante multiplicativa</strong></td>
+                        <td class="math">&Sigma;(c &middot; a<sub>i</sub>) = c &middot; &Sigma;a<sub>i</sub></td>
+                        <td class="math">&Sigma;3i = 3 &middot; &Sigma;i</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resta de sumatorias</strong></td>
+                        <td class="math">&Sigma;(a<sub>i</sub> &minus; b<sub>i</sub>) = &Sigma;a<sub>i</sub> &minus; &Sigma;b<sub>i</sub></td>
+                        <td class="math">&Sigma;(i<sup>2</sup> &minus; i) = &Sigma;i<sup>2</sup> &minus; &Sigma;i</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Separar en partes</strong></td>
+                        <td class="math">&Sigma;<sub>1</sub><sup>n</sup> a<sub>i</sub> = &Sigma;<sub>1</sub><sup>k</sup> a<sub>i</sub> + &Sigma;<sub>k+1</sub><sup>n</sup> a<sub>i</sub></td>
+                        <td class="math">&Sigma;<sub>1</sub><sup>10</sup> i = &Sigma;<sub>1</sub><sup>4</sup> i + &Sigma;<sub>5</sub><sup>10</sup> i</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cambio de índice</strong></td>
+                        <td class="math">&Sigma;<sub>i=m</sub><sup>n</sup> a<sub>i</sub> = &Sigma;<sub>j=m+k</sub><sup>n+k</sup> a<sub>j&minus;k</sub></td>
+                        <td class="math">&Sigma;<sub>i=1</sub><sup>3</sup> i = &Sigma;<sub>j=2</sub><sup>4</sup> (j&minus;1)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telescópica</strong></td>
+                        <td class="math">&Sigma;<sub>i=1</sub><sup>n</sup> (a<sub>i+1</sub> &minus; a<sub>i</sub>) = a<sub>n+1</sub> &minus; a<sub>1</sub></td>
+                        <td class="math">&Sigma;<sub>1</sub><sup>3</sup> (i+1 &minus; i) = 4 &minus; 1 = 3</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4. ERRORES COMUNES -->
+        <section>
+            <h2>4. Errores Comunes que Debes Evitar</h2>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">&Sigma;(a<sub>i</sub> &middot; b<sub>i</sub>) = (&Sigma;a<sub>i</sub>) &middot; (&Sigma;b<sub>i</sub>)</span><br>
+                <em>Explicación:</em> La sumatoria se distribuye sobre sumas y restas, pero no sobre productos.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">&Sigma;a<sub>i</sub><sup>2</sup> = (&Sigma;a<sub>i</sub>)<sup>2</sup></span><br>
+                <em>Explicación:</em> Ejemplo: 1<sup>2</sup>+2<sup>2</sup> = 5, pero (1+2)<sup>2</sup> = 9.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">&Sigma;<sub>i=1</sub><sup>n</sup> c = c</span><br>
+                <em>Explicación:</em> Una constante se suma n veces, por lo tanto el resultado es c &middot; n.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">&Sigma;<sub>i=0</sub><sup>n</sup> a<sub>i</sub></span> tiene n términos<br>
+                <em>Explicación:</em> Si el índice parte en 0, hay n + 1 términos (n &minus; m + 1).
+            </div>
+        </section>
+
+        <!-- 5. HISTORIA Y NOTACIÓN -->
+        <section>
+            <h2>5. Historia y Notación</h2>
+            <p>El símbolo &Sigma; fue introducido por <strong>Leonhard Euler</strong> en 1755. Es la letra "S" mayúscula del alfabeto griego y viene de la palabra <em>suma</em>.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Productoria (&Pi;)</h3>
+                    <p>Es la versión multiplicativa: &Pi;<sub>i=1</sub><sup>n</sup> a<sub>i</sub> = a<sub>1</sub> &middot; a<sub>2</sub> &middot; &hellip; &middot; a<sub>n</sub>.</p>
+                    <p class="math">n! = &Pi;<sub>i=1</sub><sup>n</sup> i</p>
+                </div>
+                <div class="card">
+                    <h3>El índice es mudo</h3>
+                    <p>La letra del índice no importa: &Sigma;i, &Sigma;j y &Sigma;k con los mismos límites dan el mismo valor. Solo es un contador.</p>
+                </div>
+                <div class="card">
+                    <h3>Equivalencia con programación</h3>
+                    <p>Una sumatoria equivale a un ciclo <em>for</em> con un acumulador:</p>
+                    <p class="math">total = 0<br>for i in range(m, n+1):<br>&nbsp;&nbsp;total += f(i)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DEMOSTRACIONES -->
+        <section>
+            <h2>6. ¿De dónde salen las Fórmulas? (Demostraciones)</h2>
+            <div class="card">
+                <h3>Suma de los primeros n naturales (truco de Gauss)</h3>
+                <p>Sea S = 1 + 2 + &hellip; + n. Escribiéndola también al revés, S = n + (n&minus;1) + &hellip; + 1, y sumando ambas igualdades, cada par suma (n+1) y hay n pares: 2S = n(n+1). Por lo tanto <strong>S = n(n+1)/2</strong>. &#9632;</p>
+            </div>
+            <br>
+            <div class="card">
+                <h3>Serie geométrica</h3>
+                <p>Sea S = 1 + r + &hellip; + r<sup>n</sup>. Al multiplicar por r: rS = r + r<sup>2</sup> + &hellip; + r<sup>n+1</sup>. Restando, S &minus; rS = 1 &minus; r<sup>n+1</sup>, luego <strong>S = (r<sup>n+1</sup> &minus; 1)/(r &minus; 1)</strong> con r &ne; 1. &#9632;</p>
+            </div>
+            <br>
+            <div class="card">
+                <h3>Idea de inducción</h3>
+                <p>Para probar una fórmula para todo n: (1) se verifica para n = 1; (2) se supone cierta para n = k y se demuestra para k + 1. Ejemplo: si 1+&hellip;+k = k(k+1)/2, entonces 1+&hellip;+k+(k+1) = (k+1)(k+2)/2.</p>
+            </div>
+        </section>
+
+        <!-- 7. SERIES INFINITAS Y SUMATORIAS DOBLES -->
+        <section>
+            <h2>7. Series Infinitas y Sumatorias Dobles</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Serie infinita</h3>
+                    <p>Cuando el límite superior es &infin;, la suma puede <strong>converger</strong> (da un número finito) o <strong>diverger</strong>.</p>
+                    <p class="math">&Sigma;<sub>i=0</sub><sup>&infin;</sup> r<sup>i</sup> = 1 / (1 &minus; r), si |r| &lt; 1</p>
+                    <p>Ejemplo: 1 + &frac12; + &frac14; + &hellip; = 2.</p>
+                </div>
+                <div class="card">
+                    <h3>Serie armónica (diverge)</h3>
+                    <p class="math">&Sigma; 1/i = 1 + &frac12; + &frac13; + &hellip; = &infin;</p>
+                    <p>Aunque los términos tienden a 0, la suma crece sin límite.</p>
+                </div>
+                <div class="card">
+                    <h3>Sumatoria doble</h3>
+                    <p class="math">&Sigma;<sub>i=1</sub><sup>2</sup> &Sigma;<sub>j=1</sub><sup>3</sup> (i &middot; j)</p>
+                    <p>Se resuelve de adentro hacia afuera: i=1 &rarr; 1+2+3 = 6; i=2 &rarr; 2+4+6 = 12; total = <strong>18</strong>.</p>
+                </div>
+                <div class="card">
+                    <h3>Orden de sumación</h3>
+                    <p>En una suma doble finita se puede intercambiar el orden de las sumatorias sin cambiar el resultado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. APLICACIONES -->
+        <section>
+            <h2>8. Aplicaciones de las Sumatorias</h2>
+            <table>
+                <thead>
+                    <tr><th>Área</th><th>Fórmula</th><th>Uso</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Estadística: media</strong></td><td class="math">x&#772; = (1/n) &Sigma; x<sub>i</sub></td><td>Promedio de un conjunto de datos</td></tr>
+                    <tr><td><strong>Estadística: varianza</strong></td><td class="math">s<sup>2</sup> = (1/n) &Sigma; (x<sub>i</sub> &minus; x&#772;)<sup>2</sup></td><td>Mide la dispersión de los datos</td></tr>
+                    <tr><td><strong>Finanzas</strong></td><td class="math">VP = &Sigma; C<sub>t</sub> / (1+r)<sup>t</sup></td><td>Valor presente de flujos de dinero</td></tr>
+                    <tr><td><strong>Informática</strong></td><td class="math">&Sigma;<sub>i=1</sub><sup>n</sup> i = n(n+1)/2</td><td>Cuenta las operaciones de ciclos anidados: O(n<sup>2</sup>)</td></tr>
+                    <tr><td><strong>Física</strong></td><td class="math">F = &Sigma; F<sub>i</sub></td><td>Fuerza total como suma de fuerzas</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 9. CALCULADORA INTERACTIVA -->
+        <section>
+            <h2>9. Calculadora de Comprobación</h2>
+            <p>Elige los límites (números enteros) y el término general f(i) para calcular la sumatoria:</p>
+            <div class="calc-box">
+                <div class="input-group">
+                    <label for="inf">Límite inferior (m):</label>
+                    <input type="number" id="inf" placeholder="Ej: 1" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="sup">Límite superior (n):</label>
+                    <input type="number" id="sup" placeholder="Ej: 10" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="termino">Término f(i):</label>
+                    <select id="termino" style="padding:0.6rem;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem;">
+                        <option value="i">i</option>
+                        <option value="i2">i²</option>
+                        <option value="i3">i³</option>
+                        <option value="2i">2i</option>
+                        <option value="2i+1">2i + 1</option>
+                        <option value="1/i">1 / i</option>
+                    </select>
+                </div>
+                <button onclick="calcularSumatoria()">Calcular</button>
+            </div>
+            <div id="resultado-calc"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        Proyecto de Matemáticas &bull; Desarrollado con HTML, CSS y JavaScript
+    </footer>
+
+    <script>
+        const funciones = {
+            'i':    i => i,
+            'i2':   i => i * i,
+            'i3':   i => i * i * i,
+            '2i':   i => 2 * i,
+            '2i+1': i => 2 * i + 1,
+            '1/i':  i => 1 / i
+        };
+
+        function calcularSumatoria() {
+            const m = parseInt(document.getElementById('inf').value);
+            const n = parseInt(document.getElementById('sup').value);
+            const clave = document.getElementById('termino').value;
+            const salida = document.getElementById('resultado-calc');
+            const f = funciones[clave];
+
+            if (isNaN(m) || isNaN(n)) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '⚠️ Por favor, ingresa números enteros en ambos límites.';
+                return;
+            }
+            if (m > n) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '❌ El límite inferior no puede ser mayor que el superior.';
+                return;
+            }
+            if (clave === '1/i' && m <= 0 && n >= 0) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '❌ Error matemático: 1/i no está definido para i = 0.';
+                return;
+            }
+            if (n - m > 100000) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '⚠️ Rango demasiado grande (máximo 100.000 términos).';
+                return;
+            }
+
+            let total = 0;
+            const terminos = [];
+            for (let i = m; i <= n; i++) {
+                const v = f(i);
+                total += v;
+                if (terminos.length < 8) terminos.push(Math.round(v * 10000) / 10000);
+            }
+            const cantidad = n - m + 1;
+            const total2 = Math.round(total * 1000000) / 1000000;
+            const detalle = terminos.join(' + ') + (cantidad > 8 ? ' + …' : '');
+
+            salida.style.color = '#10b981';
+            salida.innerHTML = `✅ Resultado: <strong>${total2}</strong> &nbsp;(${cantidad} términos)<br><small>${detalle}</small>`;
+        }
+    </script>
+
+</body>
+</html>

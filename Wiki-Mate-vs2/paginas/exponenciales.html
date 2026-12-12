@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exponenciales</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="mate">
+
+    <header>
+        <h1>Exponenciales: Teoría y Propiedades</h1>
+        <p>Guía de matemáticas: definición, función exponencial, propiedades de las potencias, errores comunes y herramienta interactiva.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. DEFINICIÓN -->
+        <section>
+            <h2>1. ¿Qué es una Función Exponencial?</h2>
+            <p>Una función exponencial es aquella en la que la variable aparece en el <strong>exponente</strong>. Describe procesos que crecen o decrecen de forma muy rápida, como poblaciones, intereses o desintegración radiactiva.</p>
+
+            <div class="formula-box">
+                f(<span class="c-arg">x</span>) = <span class="c-base">a</span><sup class="c-exp">x</sup>
+            </div>
+
+            <div class="legend">
+                <span><strong class="c-base">● a:</strong> Base (constante)</span>
+                <span><strong class="c-exp">● x:</strong> Exponente (variable)</span>
+                <span><strong class="c-arg">● f(x):</strong> Resultado (potencia)</span>
+            </div>
+
+            <p class="ejemplo-destacado">
+                <strong>Ejemplo:</strong> f(<span class="c-exp">3</span>) = <span class="c-base">2</span><sup class="c-exp">3</sup> = <span class="c-arg">8</span>
+            </p>
+
+            <div class="alert-box">
+                <strong>⚠️ Condiciones de Existencia (Restricciones):</strong><br>
+                Para que <em>a<sup>x</sup></em> sea una función exponencial:
+                <ul>
+                    <li>La <strong>base (a)</strong> debe ser positiva y distinta de 1 (<em>a &gt; 0</em> y <em>a &ne; 1</em>), porque 1<sup>x</sup> siempre vale 1 (función constante).</li>
+                    <li>El <strong>exponente (x)</strong> puede ser cualquier número real.</li>
+                    <li>El resultado siempre es positivo: <em>a<sup>x</sup> &gt; 0</em>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. TIPOS -->
+        <section>
+            <h2>2. Tipos de Funciones Exponenciales</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Crecimiento (a &gt; 1)</h3>
+                    <p>La función es creciente: mientras más grande es x, más grande es el resultado.</p>
+                    <p class="math">2<sup>1</sup> = 2, &nbsp;2<sup>2</sup> = 4, &nbsp;2<sup>3</sup> = 8</p>
+                </div>
+                <div class="card">
+                    <h3>Decrecimiento (0 &lt; a &lt; 1)</h3>
+                    <p>La función es decreciente: se acerca a 0 sin llegar a tocarlo.</p>
+                    <p class="math">(&frac12;)<sup>1</sup> = 0,5, &nbsp;(&frac12;)<sup>2</sup> = 0,25</p>
+                </div>
+                <div class="card">
+                    <h3>Exponencial Natural (e<sup>x</sup>)</h3>
+                    <p>Tiene como base al número de Euler (<strong>e &approx; 2,71828</strong>). Es la inversa del logaritmo natural.</p>
+                    <p class="math">e<sup>ln(x)</sup> = x</p>
+                </div>
+                <div class="card">
+                    <h3>Características de la gráfica</h3>
+                    <p>Dominio: todos los reales. Recorrido: (0, +&infin;). Pasa por (0, 1). Tiene una asíntota horizontal en y = 0.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROPIEDADES -->
+        <section>
+            <h2>3. Propiedades de las Potencias</h2>
+            <p>Estas reglas permiten simplificar expresiones con exponentes:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Fórmula</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Exponente cero</strong></td>
+                        <td class="math">a<sup>0</sup> = 1</td>
+                        <td class="math">7<sup>0</sup> = 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exponente uno</strong></td>
+                        <td class="math">a<sup>1</sup> = a</td>
+                        <td class="math">5<sup>1</sup> = 5</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto de igual base</strong></td>
+                        <td class="math">a<sup>m</sup> &middot; a<sup>n</sup> = a<sup>m+n</sup></td>
+                        <td class="math">2<sup>3</sup> &middot; 2<sup>2</sup> = 2<sup>5</sup> = 32</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cociente de igual base</strong></td>
+                        <td class="math">a<sup>m</sup> / a<sup>n</sup> = a<sup>m&minus;n</sup></td>
+                        <td class="math">3<sup>5</sup> / 3<sup>2</sup> = 3<sup>3</sup> = 27</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Potencia de una potencia</strong></td>
+                        <td class="math">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&middot;n</sup></td>
+                        <td class="math">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup> = 64</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Potencia de un producto</strong></td>
+                        <td class="math">(a &middot; b)<sup>n</sup> = a<sup>n</sup> &middot; b<sup>n</sup></td>
+                        <td class="math">(2 &middot; 5)<sup>2</sup> = 4 &middot; 25 = 100</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exponente negativo</strong></td>
+                        <td class="math">a<sup>&minus;n</sup> = 1 / a<sup>n</sup></td>
+                        <td class="math">2<sup>&minus;3</sup> = 1/8 = 0,125</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exponente fraccionario</strong></td>
+                        <td class="math">a<sup>m/n</sup> = <sup>n</sup>&radic;<span class="raiz-techo">a<sup>m</sup></span></td>
+                        <td class="math">8<sup>2/3</sup> = <sup>3</sup>&radic;<span class="raiz-techo">64</span> = 4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4. ECUACIONES Y RELACIÓN CON LOGARITMOS -->
+        <section>
+            <h2>4. Ecuaciones Exponenciales y su Relación con los Logaritmos</h2>
+            <p>Una ecuación exponencial tiene la incógnita en el exponente. Hay dos métodos principales:</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Igualar las bases</h3>
+                    <p>Si <em>a<sup>x</sup> = a<sup>y</sup></em>, entonces <em>x = y</em>.</p>
+                    <p class="math">2<sup>x+1</sup> = 32 = 2<sup>5</sup><br>x + 1 = 5 &rArr; x = 4</p>
+                </div>
+                <div class="card">
+                    <h3>Usar logaritmos</h3>
+                    <p>Cuando no se pueden igualar las bases, se aplica logaritmo a ambos lados.</p>
+                    <p class="math">3<sup>x</sup> = 20<br>x = log<sub>3</sub>(20) = log(20) / log(3) &approx; 2,727</p>
+                </div>
+            </div>
+            <div class="alert-box">
+                <strong>🔗 Relación clave:</strong> la exponencial y el logaritmo son operaciones inversas:
+                <span class="math">a<sup>x</sup> = y &iff; log<sub>a</sub>(y) = x</span>
+            </div>
+        </section>
+
+        <!-- 5. ERRORES COMUNES -->
+        <section>
+            <h2>5. Errores Comunes que Debes Evitar</h2>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">a<sup>m</sup> + a<sup>n</sup> = a<sup>m+n</sup></span><br>
+                <em>Explicación:</em> Los exponentes se suman solo cuando las potencias se <strong>multiplican</strong>. Ejemplo: 2<sup>2</sup> + 2<sup>3</sup> = 12, pero 2<sup>5</sup> = 32.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">(a + b)<sup>n</sup> = a<sup>n</sup> + b<sup>n</sup></span><br>
+                <em>Explicación:</em> Ejemplo: (1+2)<sup>2</sup> = 9, pero 1<sup>2</sup> + 2<sup>2</sup> = 5.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">&minus;2<sup>2</sup> = 4</span><br>
+                <em>Explicación:</em> El exponente solo afecta al 2, así que &minus;2<sup>2</sup> = &minus;4. En cambio, (&minus;2)<sup>2</sup> = 4.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">a<sup>&minus;n</sup> = &minus;a<sup>n</sup></span><br>
+                <em>Explicación:</em> El exponente negativo indica el inverso, no un número negativo: 2<sup>&minus;3</sup> = 1/8, nunca &minus;8.
+            </div>
+        </section>
+
+        <!-- 6. HISTORIA Y NÚMERO e -->
+        <section>
+            <h2>6. Historia y el Número e</h2>
+            <p>El número <strong>e</strong> apareció en 1683 cuando <strong>Jacob Bernoulli</strong> estudiaba el interés compuesto: ¿qué pasa si el interés se capitaliza cada vez más seguido? Descubrió que el resultado se acerca a un límite:</p>
+            <div class="formula-box">
+                e = lím<sub class="c-base">n&rarr;&infin;</sub> (1 + 1/<span class="c-exp">n</span>)<sup class="c-exp">n</sup> &approx; 2,71828
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Aproximación</h3>
+                    <p class="math">n = 1 &rarr; 2<br>n = 10 &rarr; 2,5937<br>n = 1000 &rarr; 2,7169</p>
+                </div>
+                <div class="card">
+                    <h3>Un número especial</h3>
+                    <p>Euler lo nombró "e" y demostró que es irracional. La función e<sup>x</sup> es especial porque su pendiente en cada punto es igual a su propio valor (es su propia derivada).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MODELOS -->
+        <section>
+            <h2>7. Modelos de Crecimiento y Decaimiento</h2>
+            <table>
+                <thead>
+                    <tr><th>Modelo</th><th>Fórmula</th><th>Ejemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Crecimiento general</strong></td>
+                        <td class="math">N(t) = N<sub>0</sub> &middot; a<sup>t</sup></td>
+                        <td class="math">Bacterias que se duplican cada hora: N = N<sub>0</sub> &middot; 2<sup>t</sup></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interés compuesto</strong></td>
+                        <td class="math">A = P(1 + r/n)<sup>nt</sup></td>
+                        <td class="math">$1.000 al 5% anual por 10 años: 1000 &middot; 1,05<sup>10</sup> &approx; $1.628,89</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interés continuo</strong></td>
+                        <td class="math">A = P &middot; e<sup>rt</sup></td>
+                        <td class="math">$1.000 al 5% por 10 años: 1000 &middot; e<sup>0,5</sup> &approx; $1.648,72</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decaimiento radiactivo</strong></td>
+                        <td class="math">N(t) = N<sub>0</sub> &middot; (&frac12;)<sup>t/T</sup></td>
+                        <td class="math">T = vida media. Carbono-14: T &approx; 5.730 años</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tiempo de duplicación</strong></td>
+                        <td class="math">t = ln(2) / k</td>
+                        <td class="math">Si k = 0,07: t = 0,693 / 0,07 &approx; 9,9</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="alert-box">En estos modelos, para despejar el tiempo (que está en el exponente) se usan <strong>logaritmos</strong>.</div>
+        </section>
+
+        <!-- 8. TRANSFORMACIONES Y COMPARACIÓN -->
+        <section>
+            <h2>8. Transformaciones y Velocidad de Crecimiento</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Transformaciones de a<sup>x</sup></h3>
+                    <p class="math">a<sup>x</sup> + k &rarr; sube k unidades<br>a<sup>x&minus;h</sup> &rarr; se mueve h a la derecha<br>&minus;a<sup>x</sup> &rarr; refleja sobre el eje X<br>a<sup>&minus;x</sup> &rarr; refleja sobre el eje Y</p>
+                    <p>Si se suma k, la asíntota horizontal pasa a y = k.</p>
+                </div>
+                <div class="card">
+                    <h3>Exponencial vs. potencia</h3>
+                    <p>Aunque parezcan similares, x<sup>2</sup> (variable en la base) crece mucho más lento que 2<sup>x</sup> (variable en el exponente).</p>
+                    <p class="math">x = 10: &nbsp;x<sup>2</sup> = 100 &nbsp;y&nbsp; 2<sup>x</sup> = 1.024<br>x = 20: &nbsp;x<sup>2</sup> = 400 &nbsp;y&nbsp; 2<sup>x</sup> = 1.048.576</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CALCULADORA INTERACTIVA -->
+        <section>
+            <h2>9. Calculadora de Comprobación</h2>
+            <p>Ingresa una base y un exponente para calcular la potencia:</p>
+            <div class="calc-box">
+                <div class="input-group">
+                    <label for="base">Base (a):</label>
+                    <input type="number" id="base" placeholder="Ej: 2" step="any">
+                </div>
+                <div class="input-group">
+                    <label for="exponente">Exponente (x):</label>
+                    <input type="number" id="exponente" placeholder="Ej: 10" step="any">
+                </div>
+                <button onclick="calcularExponencial()">Calcular</button>
+            </div>
+            <div id="resultado-calc"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        Proyecto de Matemáticas &bull; Desarrollado con HTML, CSS y JavaScript
+    </footer>
+
+    <script>
+        function calcularExponencial() {
+            const a = parseFloat(document.getElementById('base').value);
+            const x = parseFloat(document.getElementById('exponente').value);
+            const salida = document.getElementById('resultado-calc');
+
+            if (isNaN(a) || isNaN(x)) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '⚠️ Por favor, ingresa valores numéricos en ambos campos.';
+                return;
+            }
+
+            if (a <= 0 || a === 1) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '❌ Error matemático: En una función exponencial la base debe ser mayor que 0 y distinta de 1.';
+                return;
+            }
+
+            const resultado = Math.pow(a, x);
+
+            if (!isFinite(resultado)) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '⚠️ El resultado es demasiado grande para mostrarse.';
+                return;
+            }
+
+            const tipo = a > 1 ? 'crecimiento' : 'decrecimiento';
+            const texto = Math.abs(resultado) >= 1e12 || resultado < 1e-6
+                ? resultado.toExponential(4)
+                : (Math.round(resultado * 1000000) / 1000000).toString();
+
+            salida.style.color = '#10b981';
+            salida.innerHTML = `✅ Resultado: ${a}<sup>${x}</sup> = <strong>${texto}</strong> &nbsp;(función de ${tipo})`;
+        }
+    </script>
+
+</body>
+</html>

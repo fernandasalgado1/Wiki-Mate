@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sucesiones – Wiki Mate</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="mate sucesiones">
+
+  <header>
+    <a class="volver" href="../index.html">← Wiki Mate</a>
+    <h1>Sucesiones</h1>
+    <p>De Wiki Mate, la enciclopedia de matemáticas.</p>
+  </header>
+
+  <main class="container">
+    <section>
+
+    <p>Una <strong>sucesión</strong> es una lista ordenada de números, llamados <strong>términos</strong>, que siguen una regla o patrón. Cada término ocupa una posición determinada y se denota con un subíndice: a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, … Las sucesiones permiten modelar fenómenos discretos y son la base para estudiar series y límites.</p>
+
+    <div class="toc">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#definicion">Definición y notación</a></li>
+        <li><a href="#tipos">Tipos de sucesiones</a></li>
+        <li><a href="#aritmeticas">Sucesiones aritméticas</a></li>
+        <li><a href="#geometricas">Sucesiones geométricas</a></li>
+        <li><a href="#limite">Límite y convergencia</a></li>
+        <li><a href="#propiedades">Propiedades importantes</a></li>
+        <li><a href="#resueltos">Ejercicios resueltos</a></li>
+        <li><a href="#propuestos">Ejercicios propuestos</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <h2 id="definicion">1. Definición y notación</h2>
+    <p>Una sucesión es una función cuyo dominio son los números naturales y cuyo recorrido son los números reales. Se escribe:</p>
+
+    <div class="ecuacion"><em>a</em><sub>1</sub>, <em>a</em><sub>2</sub>, <em>a</em><sub>3</sub>, …, <em>a</em><sub>n</sub>, …</div>
+
+    <div class="definicion">
+      <p>Cada número <em>a</em><sub>n</sub> es un <strong>término</strong> de la sucesión. El subíndice <em>n</em> indica la <strong>posición</strong> que ocupa ese término. Al término en la posición <em>n</em> se le llama <strong>término general</strong> o <strong>n-ésimo término</strong>.</p>
+    </div>
+
+    <p><strong>Ejemplo.</strong> En la sucesión 2, 4, 6, 8, 10, … el término general es <em>a</em><sub>n</sub> = 2<em>n</em>. Así, a<sub>1</sub> = 2, a<sub>2</sub> = 4, a<sub>3</sub> = 6, etc.</p>
+
+    <div class="definicion">
+      <p>Una sucesión puede definirse de dos formas:</p>
+      <ul>
+        <li><strong>Por su término general:</strong> una fórmula que permite calcular cualquier término directamente, por ejemplo <em>a</em><sub>n</sub> = 3<em>n</em> − 1.</li>
+        <li><strong>Por recurrencia:</strong> se dan uno o varios términos iniciales y una regla que relaciona cada término con los anteriores, por ejemplo <em>a</em><sub>1</sub> = 1 y <em>a</em><sub>n</sub> = <em>a</em><sub>n−1</sub> + 3.</li>
+      </ul>
+    </div>
+
+    <!-- 2 -->
+    </section>
+    <section>
+    <h2 id="tipos">2. Tipos de sucesiones</h2>
+    <div class="scroll">
+    <table class="tabla">
+      <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+      <tr><td>Aritmética</td><td>Cada término se obtiene sumando una constante <em>d</em> (diferencia) al anterior.</td><td>3, 7, 11, 15, … (<em>d</em> = 4)</td></tr>
+      <tr><td>Geométrica</td><td>Cada término se obtiene multiplicando por una constante <em>r</em> (razón) al anterior.</td><td>2, 6, 18, 54, … (<em>r</em> = 3)</td></tr>
+      <tr><td>Creciente</td><td>Cada término es mayor o igual que el anterior: <em>a</em><sub>n+1</sub> ≥ <em>a</em><sub>n</sub>.</td><td>1, 2, 3, 4, …</td></tr>
+      <tr><td>Decreciente</td><td>Cada término es menor o igual que el anterior: <em>a</em><sub>n+1</sub> ≤ <em>a</em><sub>n</sub>.</td><td>10, 8, 6, 4, …</td></tr>
+      <tr><td>Alternada</td><td>Los signos de los términos se alternan.</td><td>1, −2, 3, −4, …</td></tr>
+      <tr><td>Acotada</td><td>Todos sus términos están entre dos valores fijos (cota inferior y superior).</td><td>1/2, 2/3, 3/4, … (entre 0 y 1)</td></tr>
+      <tr><td>Convergente</td><td>Sus términos se acercan a un valor límite finito.</td><td>1, 1/2, 1/3, 1/4, … → 0</td></tr>
+    </table>
+    </div>
+
+    <!-- 3 -->
+    </section>
+    <section>
+    <h2 id="aritmeticas">3. Sucesiones aritméticas</h2>
+    <p>Una <strong>sucesión aritmética</strong> es aquella en la que la diferencia entre dos términos consecutivos es constante. A esa constante se le llama <strong>diferencia</strong> y se denota <em>d</em>:</p>
+
+    <div class="definicion"><p><em>d</em> = <em>a</em><sub>n</sub> − <em>a</em><sub>n−1</sub></p></div>
+
+    <h3>Término general</h3>
+    <p>El término n-ésimo de una sucesión aritmética se calcula a partir del primer término y la diferencia:</p>
+
+    <div class="definicion"><p><em>a</em><sub>n</sub> = <em>a</em><sub>1</sub> + (<em>n</em> − 1)·<em>d</em></p></div>
+
+    <p><strong>Ejemplo.</strong> Si <em>a</em><sub>1</sub> = 5 y <em>d</em> = 3, entonces <em>a</em><sub>n</sub> = 5 + (<em>n</em> − 1)·3 = 3<em>n</em> + 2.</p>
+
+    <h3>Suma de los primeros n términos</h3>
+    <p>La suma de los primeros <em>n</em> términos de una sucesión aritmética es:</p>
+
+    <div class="definicion"><p>S<sub>n</sub> = <em>n</em>·(<em>a</em><sub>1</sub> + <em>a</em><sub>n</sub>) / 2</p></div>
+
+    <p>Esta fórmula se debe a Gauss: se suman el primer y el último término, se multiplica por la cantidad de términos y se divide por 2.</p>
+
+    <!-- 4 -->
+    </section>
+    <section>
+    <h2 id="geometricas">4. Sucesiones geométricas</h2>
+    <p>Una <strong>sucesión geométrica</strong> es aquella en la que cada término se obtiene multiplicando el anterior por una constante llamada <strong>razón</strong>, denotada <em>r</em>:</p>
+
+    <div class="definicion"><p><em>r</em> = <em>a</em><sub>n</sub> / <em>a</em><sub>n−1</sub></p></div>
+
+    <h3>Término general</h3>
+    <div class="definicion"><p><em>a</em><sub>n</sub> = <em>a</em><sub>1</sub> · <em>r</em><sup>n−1</sup></p></div>
+
+    <p><strong>Ejemplo.</strong> Si <em>a</em><sub>1</sub> = 2 y <em>r</em> = 3, entonces <em>a</em><sub>n</sub> = 2 · 3<sup>n−1</sup>. Así, <em>a</em><sub>4</sub> = 2 · 3<sup>3</sup> = 54.</p>
+
+    <h3>Suma de los primeros n términos</h3>
+    <p>Si <em>r</em> ≠ 1, la suma de los primeros <em>n</em> términos es:</p>
+
+    <div class="definicion"><p>S<sub>n</sub> = <em>a</em><sub>1</sub> · (<em>r</em><sup>n</sup> − 1) / (<em>r</em> − 1)</p></div>
+
+    <p>Si <em>r</em> = 1, entonces S<sub>n</sub> = <em>n</em>·<em>a</em><sub>1</sub>.</p>
+
+    <h3>Suma infinita</h3>
+    <p>Si |<em>r</em>| &lt; 1, la suma de los infinitos términos converge a:</p>
+
+    <div class="definicion"><p>S<sub>∞</sub> = <em>a</em><sub>1</sub> / (1 − <em>r</em>)</p></div>
+
+    <!-- 5 -->
+    </section>
+    <section>
+    <h2 id="limite">5. Límite y convergencia</h2>
+    <p>Se dice que una sucesión <strong>converge</strong> a un número <em>L</em> si sus términos se acercan indefinidamente a <em>L</em> a medida que <em>n</em> crece. Se escribe:</p>
+
+    <div class="definicion"><p>lim<sub>n→∞</sub> <em>a</em><sub>n</sub> = <em>L</em></p></div>
+
+    <p>Si la sucesión no se acerca a ningún valor finito, se dice que <strong>diverge</strong>. Por ejemplo:</p>
+    <ul>
+      <li>La sucesión 1/<em>n</em> converge a 0.</li>
+      <li>La sucesión <em>n</em><sup>2</sup> diverge a +∞.</li>
+      <li>La sucesión (−1)<sup>n</sup> no converge: oscila entre −1 y 1.</li>
+    </ul>
+
+    <div class="definicion">
+      <p><strong>Sucesión monótona:</strong> es creciente o decreciente. Si además está acotada, entonces converge (teorema de la convergencia monótona).</p>
+    </div>
+
+    <!-- 6 -->
+    </section>
+    <section>
+    <h2 id="propiedades">6. Propiedades importantes</h2>
+    <ul>
+      <li><strong>Suma de sucesiones:</strong> si <em>a</em><sub>n</sub> → <em>A</em> y <em>b</em><sub>n</sub> → <em>B</em>, entonces <em>a</em><sub>n</sub> + <em>b</em><sub>n</sub> → <em>A</em> + <em>B</em>.</li>
+      <li><strong>Producto:</strong> si <em>a</em><sub>n</sub> → <em>A</em> y <em>b</em><sub>n</sub> → <em>B</em>, entonces <em>a</em><sub>n</sub>·<em>b</em><sub>n</sub> → <em>A</em>·<em>B</em>.</li>
+      <li><strong>Cociente:</strong> si <em>b</em><sub>n</sub> → <em>B</em> ≠ 0, entonces <em>a</em><sub>n</sub>/<em>b</em><sub>n</sub> → <em>A</em>/<em>B</em>.</li>
+      <li><strong>Unicidad del límite:</strong> si una sucesión converge, su límite es único.</li>
+      <li><strong>Acotación:</strong> toda sucesión convergente está acotada (el recíproco no es cierto).</li>
+      <li><strong>Sucesión aritmética:</strong> converge solo si <em>d</em> = 0 (sucesión constante).</li>
+      <li><strong>Sucesión geométrica:</strong> converge a 0 si |<em>r</em>| &lt; 1; converge a <em>a</em><sub>1</sub> si <em>r</em> = 1; diverge en los demás casos.</li>
+    </ul>
+
+    <!-- 7 -->
+    </section>
+    <section>
+    <h2 id="resueltos">7. Ejercicios resueltos</h2>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 1 · Término general de una sucesión aritmética</div>
+      <p>Hallar el término general de la sucesión 7, 12, 17, 22, … y calcular el término 20.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Calcular la diferencia:</p>
+        <p><em>d</em> = 12 − 7 = 5</p>
+        <p><strong>Paso 2.</strong> Aplicar la fórmula del término general con <em>a</em><sub>1</sub> = 7:</p>
+        <p><em>a</em><sub>n</sub> = 7 + (<em>n</em> − 1)·5 = 5<em>n</em> + 2</p>
+        <p><strong>Paso 3.</strong> Calcular <em>a</em><sub>20</sub>:</p>
+        <p><em>a</em><sub>20</sub> = 5·20 + 2 = 102</p>
+      </div>
+      <div class="resultado">Resultado: <em>a</em><sub>n</sub> = 5<em>n</em> + 2 y <em>a</em><sub>20</sub> = 102.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 2 · Suma de términos de una sucesión aritmética</div>
+      <p>Calcular la suma de los primeros 15 términos de la sucesión 3, 7, 11, 15, …</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Identificar los datos: <em>a</em><sub>1</sub> = 3 y <em>d</em> = 4.</p>
+        <p><strong>Paso 2.</strong> Calcular el término 15:</p>
+        <p><em>a</em><sub>15</sub> = 3 + (15 − 1)·4 = 3 + 56 = 59</p>
+        <p><strong>Paso 3.</strong> Aplicar la fórmula de la suma:</p>
+        <p>S<sub>15</sub> = 15·(3 + 59) / 2 = 15·62 / 2 = 15·31 = 465</p>
+      </div>
+      <div class="resultado">Resultado: S<sub>15</sub> = 465.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 3 · Término general de una sucesión geométrica</div>
+      <p>Hallar el término general de la sucesión 3, 6, 12, 24, … y calcular el término 8.</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Calcular la razón:</p>
+        <p><em>r</em> = 6 / 3 = 2</p>
+        <p><strong>Paso 2.</strong> Aplicar la fórmula del término general con <em>a</em><sub>1</sub> = 3:</p>
+        <p><em>a</em><sub>n</sub> = 3 · 2<sup>n−1</sup></p>
+        <p><strong>Paso 3.</strong> Calcular <em>a</em><sub>8</sub>:</p>
+        <p><em>a</em><sub>8</sub> = 3 · 2<sup>7</sup> = 3 · 128 = 384</p>
+      </div>
+      <div class="resultado">Resultado: <em>a</em><sub>n</sub> = 3 · 2<sup>n−1</sup> y <em>a</em><sub>8</sub> = 384.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 4 · Suma de una serie geométrica infinita</div>
+      <p>Calcular la suma de la serie infinita 4 + 2 + 1 + 1/2 + …</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Identificar <em>a</em><sub>1</sub> = 4 y la razón:</p>
+        <p><em>r</em> = 2 / 4 = 1/2</p>
+        <p><strong>Paso 2.</strong> Verificar que |<em>r</em>| &lt; 1 (en efecto, 1/2 &lt; 1), por lo que la suma converge.</p>
+        <p><strong>Paso 3.</strong> Aplicar la fórmula de suma infinita:</p>
+        <p>S<sub>∞</sub> = 4 / (1 − 1/2) = 4 / (1/2) = 8</p>
+      </div>
+      <div class="resultado">Resultado: S<sub>∞</sub> = 8.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 5 · Límite de una sucesión</div>
+      <p>Calcular lim<sub>n→∞</sub> (3<em>n</em> + 2) / (<em>n</em> + 1).</p>
+      <div class="pasos">
+        <p><strong>Paso 1.</strong> Dividir numerador y denominador por <em>n</em>:</p>
+        <p>(3<em>n</em> + 2)/(<em>n</em> + 1) = (3 + 2/<em>n</em>) / (1 + 1/<em>n</em>)</p>
+        <p><strong>Paso 2.</strong> Como 2/<em>n</em> → 0 y 1/<em>n</em> → 0 cuando <em>n</em> → ∞:</p>
+        <p>lim = (3 + 0) / (1 + 0) = 3</p>
+      </div>
+      <div class="resultado">Resultado: el límite es 3.</div>
+    </div>
+
+    <div class="ejemplo">
+      <div class="etiqueta">Ejercicio 6 · Sucesión definida por recurrencia</div>
+      <p>Dada <em>a</em><sub>1</sub> = 2 y <em>a</em><sub>n</sub> = 3<em>a</em><sub>n−1</sub> + 1, calcular los cuatro primeros términos.</p>
+      <div class="pasos">
+        <p><em>a</em><sub>1</sub> = 2</p>
+        <p><em>a</em><sub>2</sub> = 3·2 + 1 = 7</p>
+        <p><em>a</em><sub>3</sub> = 3·7 + 1 = 22</p>
+        <p><em>a</em><sub>4</sub> = 3·22 + 1 = 67</p>
+      </div>
+      <div class="resultado">Resultado: los términos son 2, 7, 22, 67.</div>
+    </div>
+
+    <!-- 8 -->
+    </section>
+    <section>
+    <h2 id="propuestos">8. Ejercicios propuestos</h2>
+    <p>Intenta resolverlos y luego abre la respuesta para comprobar.</p>
+
+    <p><strong>1.</strong> Halla el término general de la sucesión aritmética 4, 9, 14, 19, … y calcula el término 12.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p><em>d</em> = 5, entonces <em>a</em><sub>n</sub> = 4 + (<em>n</em> − 1)·5 = 5<em>n</em> − 1. Por lo tanto, <em>a</em><sub>12</sub> = <strong>59</strong>.</p>
+    </details>
+
+    <p><strong>2.</strong> Calcula la suma de los primeros 10 términos de la sucesión 2, 5, 8, 11, …</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p><em>d</em> = 3 y <em>a</em><sub>10</sub> = 2 + 9·3 = 29. Entonces S<sub>10</sub> = 10·(2 + 29)/2 = 10·31/2 = <strong>155</strong>.</p>
+    </details>
+
+    <p><strong>3.</strong> Halla el término general de la sucesión geométrica 5, 15, 45, 135, … y calcula el término 6.</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p><em>r</em> = 3, entonces <em>a</em><sub>n</sub> = 5 · 3<sup>n−1</sup>. Así, <em>a</em><sub>6</sub> = 5 · 3<sup>5</sup> = 5 · 243 = <strong>1215</strong>.</p>
+    </details>
+
+    <p><strong>4.</strong> Calcula la suma de la serie infinita 9 + 3 + 1 + 1/3 + …</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p><em>a</em><sub>1</sub> = 9 y <em>r</em> = 1/3. Como |<em>r</em>| &lt; 1: S<sub>∞</sub> = 9 / (1 − 1/3) = 9 / (2/3) = <strong>27/2 = 13,5</strong>.</p>
+    </details>
+
+    <p><strong>5.</strong> Calcula lim<sub>n→∞</sub> (2<em>n</em><sup>2</sup> + 3) / (<em>n</em><sup>2</sup> + <em>n</em>).</p>
+    <details>
+      <summary>Ver respuesta</summary>
+      <p>Dividiendo por <em>n</em><sup>2</sup>: (2 + 3/<em>n</em><sup>2</sup>) / (1 + 1/<em>n</em>) → <strong>2</strong>.</p>
+    </details>
+    </section>
+  </main>
+
+  <footer>Wiki Mate</footer>
+
+</body>
+</html>
