@@ -1,0 +1,114 @@
+Funciones HTML
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funciones Matemáticas - Wiki-Mate</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    .caja {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    input, select, button {
+      padding: 8px 12px;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+    button {
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .resultados {
+      margin-top: 16px;
+      background: #f5f7fa;
+      padding: 14px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Funciones Matemáticas</h1>
+  <p>Selecciona un tipo de función e ingresa un valor para <strong>x</strong>.</p>
+
+  <div class="caja">
+    <label for="tipo">Tipo de función:</label>
+    <select id="tipo" onchange="actualizarFormula()">
+      <option value="lineal">Lineal: f(x) = 2x + 3</option>
+      <option value="cuadratica">Cuadrática: f(x) = x² - 4x + 3</option>
+      <option value="cubica">Cúbica: f(x) = x³ - 2x</option>
+      <option value="racional">Racional: f(x) = 1 / x</option>
+    </select>
+
+    <label for="valorX">Valor de x:</label>
+    <input type="number" id="valorX" value="2" step="any" />
+
+    <br />
+    <button type="button" onclick="evaluarFuncion()">Calcular f(x)</button>
+
+    <div class="resultados" id="resultados"></div>
+  </div>
+
+  <p><a href="../index.html">← Volver al inicio</a></p>
+
+  <script>
+    function evaluarFuncion() {
+      const tipo = document.getElementById("tipo").value;
+      const x = parseFloat(document.getElementById("valorX").value);
+      const salida = document.getElementById("resultados");
+
+      if (Number.isNaN(x)) {
+        salida.innerHTML = "Ingresa un número válido para x.";
+        return;
+      }
+
+      let fx;
+      let desarrollo = "";
+
+      if (tipo === "lineal") {
+        fx = 2 * x + 3;
+        desarrollo = `f(${x}) = 2(${x}) + 3 = ${fx}`;
+      } else if (tipo === "cuadratica") {
+        fx = Math.pow(x, 2) - 4 * x + 3;
+        desarrollo = `f(${x}) = (${x})² - 4(${x}) + 3 = ${fx}`;
+      } else if (tipo === "cubica") {
+        fx = Math.pow(x, 3) - 2 * x;
+        desarrollo = `f(${x}) = (${x})³ - 2(${x}) = ${fx}`;
+      } else if (tipo === "racional") {
+        if (x === 0) {
+          salida.innerHTML = "<strong>Error:</strong> División por cero (x no puede ser 0 en el dominio).";
+          return;
+        }
+        fx = 1 / x;
+        desarrollo = `f(${x}) = 1 / ${x} = ${fx.toFixed(4)}`;
+      }
+
+      salida.innerHTML = `
+        <strong>Resultado:</strong> ${desarrollo}<br />
+        <strong>Par ordenado (x, y):</strong> (${x}, ${Number.isInteger(fx) ? fx : fx.toFixed(4)})
+      `;
+    }
+
+    function actualizarFormula() {
+      evaluarFuncion();
+    }
+
+    evaluarFuncion();
+  </script>
+</body>
+</html>
