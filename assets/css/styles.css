@@ -3,7 +3,8 @@
 .inicio,
 .matrices,
 .vectores,
-.sucesiones {
+.sucesiones,
+.pagina-articulo {
   --bg: #ffffff;
   --bg-soft: #f8f9fa;
   --border: #a2a9b1;
@@ -23,7 +24,7 @@ body.inicio {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: url("../foto/Diseño%20sin%20t%C3%ADtulo.png") center / cover no-repeat fixed;
   color: var(--text);
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
@@ -58,7 +59,15 @@ body.inicio {
   background: var(--border-soft);
 }
 
-.inicio .buscador { position: relative; text-align: left; }
+.inicio .buscador {
+  position: relative;
+  padding: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(32, 33, 34, .18);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+}
 
 .inicio .buscador input {
   width: 100%;
@@ -123,8 +132,13 @@ body.inicio {
 }
 
 .inicio .indice {
-  margin-top: 44px;
+  margin-top: 24px;
+  padding: 16px 18px;
   text-align: left;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(32, 33, 34, .18);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
 }
 
 .inicio .indice h2 {
@@ -412,4 +426,209 @@ body.matrices, body.vectores, body.sucesiones {
   .matrices .ecuacion, .vectores .ecuacion, .sucesiones .ecuacion {
     justify-content: flex-start;
   }
+}
+
+.pagina-articulo, .pagina-articulo * { box-sizing: border-box; }
+
+body.pagina-articulo {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.pagina-articulo .barra {
+  padding: 12px 20px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.9rem;
+}
+
+.pagina-articulo .barra a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.pagina-articulo .barra a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.pagina-articulo main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.pagina-articulo h1 {
+  margin: 0 0 4px;
+  padding-bottom: 6px;
+  font-family: Georgia, "Linux Libertine", "Times New Roman", serif;
+  font-size: 2.1rem;
+  font-weight: normal;
+  border-bottom: 1px solid var(--border);
+}
+
+.pagina-articulo .bajada {
+  margin: 8px 0 20px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.pagina-articulo h2 {
+  margin: 36px 0 12px;
+  padding-bottom: 4px;
+  font-family: Georgia, "Linux Libertine", "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: normal;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.pagina-articulo h3 {
+  margin: 24px 0 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.pagina-articulo p { margin: 0 0 12px; }
+
+.pagina-articulo ul, .pagina-articulo ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.pagina-articulo li { margin-bottom: 4px; }
+.pagina-articulo a { color: #3a3f44; }
+
+.pagina-articulo .toc {
+  display: inline-block;
+  min-width: 260px;
+  margin: 8px 0;
+  padding: 12px 20px 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.pagina-articulo .toc strong {
+  display: block;
+  margin-bottom: 4px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.pagina-articulo .toc ol { margin: 0; padding-left: 20px; }
+.pagina-articulo .toc a { text-decoration: none; border-bottom: 1px solid var(--border); }
+.pagina-articulo .toc a:hover { color: #000; border-bottom-color: #000; }
+
+.pagina-articulo .definicion {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--border);
+}
+
+.pagina-articulo .definicion p:last-child { margin-bottom: 0; }
+
+.pagina-articulo .ejemplo, .pagina-articulo .calculadora {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+}
+
+.pagina-articulo .ejemplo > .etiqueta {
+  margin: -14px -18px 12px;
+  padding: 6px 18px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pagina-articulo .pasos p { margin-bottom: 6px; }
+
+.pagina-articulo .resultado {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-weight: 600;
+}
+
+.pagina-articulo .ecuacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+  overflow-x: auto;
+  font-size: 1.05rem;
+}
+
+.pagina-articulo .scroll { overflow-x: auto; }
+
+.pagina-articulo table.tabla {
+  width: 100%;
+  margin: 12px 0 16px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.pagina-articulo table.tabla th, .pagina-articulo table.tabla td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.pagina-articulo table.tabla th {
+  background: var(--bg-soft);
+  text-align: left;
+}
+
+.pagina-articulo .calculadora label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.pagina-articulo .calculadora input,
+.pagina-articulo .calculadora select,
+.pagina-articulo .calculadora button {
+  max-width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.pagina-articulo .calculadora button { margin-top: 12px; cursor: pointer; }
+
+.pagina-articulo .resultados {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border-radius: 4px;
+}
+
+.pagina-articulo details {
+  margin: 8px 0 14px;
+  padding: 8px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.pagina-articulo summary { cursor: pointer; font-weight: 600; }
+
+.pagina-articulo footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border-soft);
+}
+
+@media (max-width: 600px) {
+  .pagina-articulo h1 { font-size: 1.7rem; }
+  .pagina-articulo .ecuacion { justify-content: flex-start; }
 }
