@@ -632,3 +632,230 @@ body.pagina-articulo {
   .pagina-articulo h1 { font-size: 1.7rem; }
   .pagina-articulo .ecuacion { justify-content: flex-start; }
 }
+
+
+/* ==========================================================
+   Páginas de teoría (logaritmos, sumatoria, exponenciales)
+   Todo está limitado a <body class="mate"> para no chocar
+   con los estilos de inicio, matrices, vectores y sucesiones.
+   ========================================================== */
+
+.mate {
+    --primary: #2563eb;
+    --secondary: #1e293b;
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+}
+
+body.mate {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--secondary);
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+}
+
+.mate header {
+    background: linear-gradient(135deg, var(--primary), #1d4ed8);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.mate header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.mate header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.mate .container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.mate section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.mate h2 {
+    color: var(--primary);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+/* Definición visual con colores */
+
+.mate .formula-box {
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 1.5rem 0;
+    letter-spacing: 1px;
+}
+
+.mate .c-base { color: var(--primary); }
+
+.mate .c-arg { color: var(--green); }
+
+.mate .c-exp { color: var(--accent); }
+
+.mate .legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+}
+
+.mate .ejemplo-destacado {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.mate .alert-box {
+    background-color: #fef3c7;
+    border-left: 5px solid var(--accent);
+    padding: 1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1.5rem;
+}
+
+/* Grid de tarjetas */
+
+.mate .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.mate .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #fafafa;
+}
+
+.mate .card h3 {
+    margin-top: 0;
+    color: var(--secondary);
+}
+
+/* Tabla de propiedades */
+
+.mate table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.mate th,
+.mate td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mate th {
+    background-color: #f1f5f9;
+    color: var(--secondary);
+}
+
+.mate .math {
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.mate .raiz-techo {
+    text-decoration: overline;
+}
+
+/* Errores comunes */
+
+.mate .error-item {
+    background-color: #fef2f2;
+    border-left: 4px solid var(--red);
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 0 6px 6px 0;
+}
+
+/* Calculadora interactiva */
+
+.mate .calc-box {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    background: #eff6ff;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.mate .input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.mate .input-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+
+.mate input {
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 140px;
+}
+
+.mate button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mate button:hover {
+    background-color: #1d4ed8;
+}
+
+.mate #resultado-calc {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.mate footer {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+    font-size: 0.9rem;
+}
