@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logaritmos</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="mate">
+
+    <header>
+        <h1>Logaritmos: Teoría y Propiedades</h1>
+        <p>Guía fundamental de matemáticas: definición, reglas de cálculo, errores comunes y herramienta interactiva.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. DEFINICIÓN -->
+        <section>
+            <h2>1. ¿Qué es un Logaritmo?</h2>
+            <p>Un logaritmo es la operación inversa a la potenciación. Nos permite encontrar el <strong>exponente</strong> al que hay que elevar una base para obtener un número determinado.</p>
+            
+            <div class="formula-box">
+                log<sub class="c-base">b</sub>(<span class="c-arg">a</span>) = <span class="c-exp">x</span> 
+                &nbsp;&iff;&nbsp; 
+                <span class="c-base">b</span><sup class="c-exp">x</sup> = <span class="c-arg">a</span>
+            </div>
+
+            <div class="legend">
+                <span><strong class="c-base">● b:</strong> Base</span>
+                <span><strong class="c-arg">● a:</strong> Argumento</span>
+                <span><strong class="c-exp">● x:</strong> Logaritmo (Exponente)</span>
+            </div>
+
+            <p class="ejemplo-destacado">
+                <strong>Ejemplo:</strong> log<sub class="c-base">2</sub>(<span class="c-arg">8</span>) = <span class="c-exp">3</span>, porque <span class="c-base">2</span><sup class="c-exp">3</sup> = <span class="c-arg">8</span>.
+            </p>
+
+            <div class="alert-box">
+                <strong>⚠️ Condiciones de Existencia (Restricciones):</strong><br>
+                Para que un logaritmo exista en los números reales:
+                <ul>
+                    <li>La <strong>base (b)</strong> debe ser positiva y distinta de 1 (<em>b &gt; 0</em> y <em>b &ne; 1</em>).</li>
+                    <li>El <strong>argumento (a)</strong> debe ser estrictamente positivo (<em>a &gt; 0</em>). No existen logaritmos de cero ni de números negativos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. LOGARITMOS ESPECIALES -->
+        <section>
+            <h2>2. Logaritmos Especiales</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Logaritmo Decimal (log)</h3>
+                    <p>Es aquel cuya base es <strong>10</strong>. Por convención, el número 10 no se escribe en la base.</p>
+                    <p class="math">log(100) = 2 &nbsp;(ya que 10<sup>2</sup> = 100)</p>
+                </div>
+                <div class="card">
+                    <h3>Logaritmo Natural (ln)</h3>
+                    <p>Tiene como base al número irracional de Euler (<strong>e &approx; 2,71828</strong>). Se escribe como <em>ln</em>.</p>
+                    <p class="math">ln(e<sup>5</sup>) = 5 &nbsp;(ya que e<sup>5</sup> = e<sup>5</sup>)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROPIEDADES -->
+        <section>
+            <h2>3. Propiedades Fundamentales</h2>
+            <p>Estas reglas permiten simplificar expresiones complejas o expandir logaritmos:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Fórmula</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Logaritmo de la unidad</strong></td>
+                        <td class="math">log<sub>b</sub>(1) = 0</td>
+                        <td class="math">log<sub>7</sub>(1) = 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logaritmo de la base</strong></td>
+                        <td class="math">log<sub>b</sub>(b) = 1</td>
+                        <td class="math">log<sub>5</sub>(5) = 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto</strong></td>
+                        <td class="math">log<sub>b</sub>(x &middot; y) = log<sub>b</sub>(x) + log<sub>b</sub>(y)</td>
+                        <td class="math">log<sub>2</sub>(4 &middot; 8) = log<sub>2</sub>(4) + log<sub>2</sub>(8) = 2 + 3 = 5</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cociente</strong></td>
+                        <td class="math">log<sub>b</sub>(x / y) = log<sub>b</sub>(x) &minus; log<sub>b</sub>(y)</td>
+                        <td class="math">log<sub>3</sub>(27 / 9) = log<sub>3</sub>(27) &minus; log<sub>3</sub>(9) = 3 &minus; 2 = 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Potencia</strong></td>
+                        <td class="math">log<sub>b</sub>(x<sup>n</sup>) = n &middot; log<sub>b</sub>(x)</td>
+                        <td class="math">log<sub>2</sub>(8<sup>4</sup>) = 4 &middot; log<sub>2</sub>(8) = 4 &middot; 3 = 12</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Raíz</strong></td>
+                        <td class="math">log<sub>b</sub>(&radic;<span class="raiz-techo">x</span>) = &frac12; &middot; log<sub>b</sub>(x)</td>
+                        <td class="math">log<sub>5</sub>(&radic;<span class="raiz-techo">25</span>) = &frac12; &middot; log<sub>5</sub>(25) = &frac12; &middot; 2 = 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cambio de base</strong></td>
+                        <td class="math">log<sub>b</sub>(a) = log<sub>c</sub>(a) / log<sub>c</sub>(b)</td>
+                        <td class="math">log<sub>4</sub>(8) = log<sub>2</sub>(8) / log<sub>2</sub>(4) = 3 / 2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inversa (log de una potencia de la base)</strong></td>
+                        <td class="math">log<sub>b</sub>(b<sup>x</sup>) = x</td>
+                        <td class="math">log<sub>3</sub>(3<sup>4</sup>) = 4</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inversa (potencia de un logaritmo)</strong></td>
+                        <td class="math">b<sup>log<sub>b</sub>(x)</sup> = x</td>
+                        <td class="math">2<sup>log<sub>2</sub>(7)</sup> = 7</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4. ERRORES COMUNES -->
+        <section>
+            <h2>4. Errores Comunes que Debes Evitar</h2>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">log<sub>b</sub>(x + y) = log<sub>b</sub>(x) + log<sub>b</sub>(y)</span><br>
+                <em>Explicación:</em> La suma de logaritmos proviene de una multiplicación en el argumento, nunca de una suma.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">(log<sub>b</sub> x)<sup>2</sup> = 2 &middot; log<sub>b</sub>(x)</span><br>
+                <em>Explicación:</em> El exponente solo baja multiplicando si afecta únicamente al argumento (x<sup>2</sup>), no a todo el logaritmo.
+            </div>
+            <div class="error-item">
+                <strong>❌ Falso:</strong> <span class="math">log<sub>b</sub>(x) / log<sub>b</sub>(y) = log<sub>b</sub>(x) &minus; log<sub>b</sub>(y)</span><br>
+                <em>Explicación:</em> La resta aplica cuando la división está dentro de un mismo argumento, no cuando se dividen dos logaritmos distintos.
+            </div>
+        </section>
+
+        <!-- 5. FUNCIÓN LOGARÍTMICA -->
+        <section>
+            <h2>5. La Función Logarítmica</h2>
+            <p>La función <span class="math">f(x) = log<sub>b</sub>(x)</span> es la <strong>inversa de la función exponencial</strong> <span class="math">b<sup>x</sup></span>. Por eso su gráfica es el reflejo de la exponencial respecto a la recta y = x.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Si b &gt; 1</h3>
+                    <p>La función es <strong>creciente</strong>. Crece lentamente: para llegar a log<sub>2</sub>(1024) = 10 hay que multiplicar el argumento por 1024.</p>
+                </div>
+                <div class="card">
+                    <h3>Si 0 &lt; b &lt; 1</h3>
+                    <p>La función es <strong>decreciente</strong>. Ejemplo: log<sub>&frac12;</sub>(4) = &minus;2, porque (&frac12;)<sup>&minus;2</sup> = 4.</p>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Característica</th><th>Valor</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Dominio</strong></td><td class="math">(0, +&infin;)</td></tr>
+                    <tr><td><strong>Recorrido</strong></td><td class="math">Todos los números reales</td></tr>
+                    <tr><td><strong>Punto fijo</strong></td><td class="math">Pasa siempre por (1, 0) y por (b, 1)</td></tr>
+                    <tr><td><strong>Asíntota</strong></td><td class="math">Vertical en x = 0 (el eje Y)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. ECUACIONES LOGARÍTMICAS -->
+        <section>
+            <h2>6. Ecuaciones Logarítmicas</h2>
+            <p>Son ecuaciones donde la incógnita aparece dentro de un logaritmo. Método recomendado:</p>
+            <ol>
+                <li>Establecer las <strong>condiciones de existencia</strong> (los argumentos deben ser &gt; 0).</li>
+                <li>Usar las propiedades para dejar un solo logaritmo en cada lado.</li>
+                <li>Pasar a forma exponencial o igualar los argumentos.</li>
+                <li><strong>Verificar</strong> las soluciones: descartar las que no cumplan las condiciones.</li>
+            </ol>
+            <div class="card">
+                <h3>Ejemplo resuelto</h3>
+                <p class="math">log<sub>2</sub>(x + 1) + log<sub>2</sub>(x &minus; 1) = 3</p>
+                <p>Condición: x &gt; 1. Por la propiedad del producto: log<sub>2</sub>(x<sup>2</sup> &minus; 1) = 3, entonces x<sup>2</sup> &minus; 1 = 2<sup>3</sup> = 8, luego x<sup>2</sup> = 9.</p>
+                <p>Soluciones posibles: x = 3 y x = &minus;3. Como x debe ser mayor que 1, la única solución válida es <strong>x = 3</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 7. APLICACIONES -->
+        <section>
+            <h2>7. Aplicaciones de los Logaritmos</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Química: pH</h3>
+                    <p class="math">pH = &minus;log[H<sup>+</sup>]</p>
+                    <p>Mide la acidez. Un pH de 7 corresponde a [H<sup>+</sup>] = 10<sup>&minus;7</sup> mol/L.</p>
+                </div>
+                <div class="card">
+                    <h3>Sonido: decibeles</h3>
+                    <p class="math">dB = 10 &middot; log(I / I<sub>0</sub>)</p>
+                    <p>Cada +10 dB significa 10 veces más intensidad sonora.</p>
+                </div>
+                <div class="card">
+                    <h3>Sismología: escala de Richter</h3>
+                    <p>Es una escala logarítmica: un sismo de magnitud 7 libera unas 32 veces más energía que uno de magnitud 6.</p>
+                </div>
+                <div class="card">
+                    <h3>Informática: bits</h3>
+                    <p class="math">bits = log<sub>2</sub>(n)</p>
+                    <p>Para representar 256 valores distintos se necesitan log<sub>2</sub>(256) = 8 bits. También aparece en la eficiencia de algoritmos (búsqueda binaria: O(log n)).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. HISTORIA -->
+        <section>
+            <h2>8. Historia y Origen de los Logaritmos</h2>
+            <p>Los logaritmos los inventó el matemático escocés <strong>John Napier</strong>, quien los publicó en 1614. Su objetivo era práctico: convertir multiplicaciones y divisiones muy largas (usadas en astronomía y navegación) en simples sumas y restas, gracias a la propiedad <span class="math">log(x &middot; y) = log(x) + log(y)</span>.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Henry Briggs</h3>
+                    <p>Colaboró con Napier y propuso usar la base 10, creando las primeras tablas de logaritmos decimales (los que hoy llamamos "log").</p>
+                </div>
+                <div class="card">
+                    <h3>Tablas y regla de cálculo</h3>
+                    <p>Durante más de 300 años, ingenieros y científicos calcularon con tablas de logaritmos y con la regla de cálculo, que es una escala logarítmica física. Las calculadoras las reemplazaron en los años 70.</p>
+                </div>
+                <div class="card">
+                    <h3>Leonhard Euler</h3>
+                    <p>En el siglo XVIII reveló que el logaritmo es la inversa de la exponencial y consolidó el número e como base natural.</p>
+                </div>
+                <div class="card">
+                    <h3>¿Por qué importan hoy?</h3>
+                    <p>Modelan fenómenos que abarcan magnitudes enormes (sonido, sismos, acidez) y aparecen en el análisis de algoritmos y en la teoría de la información.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. DEMOSTRACIONES -->
+        <section>
+            <h2>9. ¿Por qué se cumplen las Propiedades? (Demostraciones)</h2>
+            <p>Todas se deducen de la definición <span class="math">log<sub>b</sub>(a) = x &iff; b<sup>x</sup> = a</span> y de las propiedades de las potencias.</p>
+            <div class="card">
+                <h3>Producto</h3>
+                <p>Sea m = log<sub>b</sub>(x) y n = log<sub>b</sub>(y). Entonces x = b<sup>m</sup> e y = b<sup>n</sup>. Multiplicando: x &middot; y = b<sup>m+n</sup>, y por definición log<sub>b</sub>(x &middot; y) = m + n. &#9632;</p>
+            </div>
+            <br>
+            <div class="card">
+                <h3>Cociente</h3>
+                <p>Con las mismas m y n: x / y = b<sup>m</sup> / b<sup>n</sup> = b<sup>m&minus;n</sup>, por lo tanto log<sub>b</sub>(x / y) = m &minus; n. &#9632;</p>
+            </div>
+            <br>
+            <div class="card">
+                <h3>Potencia</h3>
+                <p>Con m = log<sub>b</sub>(x): x<sup>n</sup> = (b<sup>m</sup>)<sup>n</sup> = b<sup>m&middot;n</sup>, entonces log<sub>b</sub>(x<sup>n</sup>) = n &middot; m. &#9632;</p>
+            </div>
+            <br>
+            <div class="card">
+                <h3>Cambio de base</h3>
+                <p>Sea t = log<sub>b</sub>(a), es decir, a = b<sup>t</sup>. Aplicando log<sub>c</sub> a ambos lados: log<sub>c</sub>(a) = t &middot; log<sub>c</sub>(b). Despejando t se obtiene la fórmula. &#9632;</p>
+            </div>
+        </section>
+
+        <!-- 10. VALORES E INECUACIONES -->
+        <section>
+            <h2>10. Valores Notables e Inecuaciones Logarítmicas</h2>
+            <table>
+                <thead>
+                    <tr><th>Logaritmo</th><th>Valor</th><th>Porque</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="math">log<sub>2</sub>(1024)</td><td class="math">10</td><td class="math">2<sup>10</sup> = 1024</td></tr>
+                    <tr><td class="math">log(1000)</td><td class="math">3</td><td class="math">10<sup>3</sup> = 1000</td></tr>
+                    <tr><td class="math">log<sub>3</sub>(1/9)</td><td class="math">&minus;2</td><td class="math">3<sup>&minus;2</sup> = 1/9</td></tr>
+                    <tr><td class="math">log<sub>4</sub>(2)</td><td class="math">1/2</td><td class="math">4<sup>1/2</sup> = 2</td></tr>
+                    <tr><td class="math">ln(1)</td><td class="math">0</td><td class="math">e<sup>0</sup> = 1</td></tr>
+                </tbody>
+            </table>
+            <p>En una <strong>inecuación logarítmica</strong> el sentido de la desigualdad depende de la base:</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Base b &gt; 1 (se conserva)</h3>
+                    <p class="math">log<sub>2</sub>(x) &gt; 3 &rArr; x &gt; 8</p>
+                </div>
+                <div class="card">
+                    <h3>Base 0 &lt; b &lt; 1 (se invierte)</h3>
+                    <p class="math">log<sub>&frac12;</sub>(x) &gt; 3 &rArr; 0 &lt; x &lt; 1/8</p>
+                </div>
+            </div>
+            <div class="alert-box">No olvides la condición de existencia: el argumento siempre debe ser mayor que 0.</div>
+        </section>
+
+        <!-- 11. CALCULADORA INTERACTIVA -->
+        <section>
+            <h2>11. Calculadora de Comprobación</h2>
+            <p>Ingresa una base y un argumento válidos para calcular su logaritmo usando la propiedad de cambio de base:</p>
+            <div class="calc-box">
+                <div class="input-group">
+                    <label for="base">Base (b):</label>
+                    <input type="number" id="base" placeholder="Ej: 2" step="any">
+                </div>
+                <div class="input-group">
+                    <label for="argumento">Argumento (a):</label>
+                    <input type="number" id="argumento" placeholder="Ej: 8" step="any">
+                </div>
+                <button onclick="calcularLogaritmo()">Calcular</button>
+            </div>
+            <div id="resultado-calc"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        Proyecto de Matemáticas &bull; Desarrollado con HTML, CSS y JavaScript
+    </footer>
+
+    <script>
+        function calcularLogaritmo() {
+            const b = parseFloat(document.getElementById('base').value);
+            const a = parseFloat(document.getElementById('argumento').value);
+            const salida = document.getElementById('resultado-calc');
+
+            if (isNaN(b) || isNaN(a)) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '⚠️ Por favor, ingresa valores numéricos en ambos campos.';
+                return;
+            }
+
+            if (b <= 0 || b === 1) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '❌ Error matemático: La base debe ser mayor que 0 y distinta de 1.';
+                return;
+            }
+
+            if (a <= 0) {
+                salida.style.color = '#ef4444';
+                salida.textContent = '❌ Error matemático: El argumento debe ser estrictamente mayor que 0.';
+                return;
+            }
+
+            const resultado = Math.log(a) / Math.log(b);
+            const resultadoLimpio = Math.round(resultado * 1000000) / 1000000;
+
+            salida.style.color = '#10b981';
+            salida.innerHTML = `✅ Resultado: log<sub>${b}</sub>(${a}) = <strong>${resultadoLimpio}</strong> &nbsp;(porque ${b}<sup>${resultadoLimpio}</sup> &approx; ${a})`;
+        }
+    </script>
+
+</body>
+</html>
