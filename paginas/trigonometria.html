@@ -1,0 +1,77 @@
+trigonometría HTML
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Trigonometría</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    .caja {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px 12px;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+    .resultados {
+      margin-top: 16px;
+      background: #f5f7fa;
+      padding: 12px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Trigonometría</h1>
+  <p>Ingresa un ángulo en grados para calcular sus funciones básicas.</p>
+
+  <div class="caja">
+    <label for="angulo">Ángulo (grados):</label><br />
+    <input type="number" id="angulo" value="45" step="any" />
+    <button type="button" onclick="calcular()">Calcular</button>
+
+    <div class="resultados" id="resultados"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const grados = parseFloat(document.getElementById("angulo").value);
+      const salida = document.getElementById("resultados");
+
+      if (Number.isNaN(grados)) {
+        salida.innerHTML = "Escribe un número válido.";
+        return;
+      }
+
+      // JavaScript trabaja en radianes: radianes = grados * (PI / 180)
+      const rad = grados * (Math.PI / 180);
+      const sen = Math.sin(rad);
+      const cos = Math.cos(rad);
+
+      // Evita valores gigantes cerca de 90°, 270°, etc.
+      const esIndefinida = Math.abs(cos) < 1e-12;
+      const tanTexto = esIndefinida ? "Indefinida" : Math.tan(rad).toFixed(4);
+
+      salida.innerHTML = `
+        <strong>Seno (sen):</strong> ${sen.toFixed(4)}<br />
+        <strong>Coseno (cos):</strong> ${cos.toFixed(4)}<br />
+        <strong>Tangente (tan):</strong> ${tanTexto}
+      `;
+    }
+
+    calcular();
+  </script>
+</body>
+</html>
